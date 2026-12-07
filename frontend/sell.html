@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：高价卖车（卖车流程与预约表单） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高价卖车 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+</head>
+<body>
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a class="si_active" href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_cars_main">
+    <section class="si_cars_hero">
+      <h1>卖车上瓜子 · <b>多卖 10%</b></h1>
+      <p>卖给个人买家，没有中间商赚差价，全程代办过户，最快一天成交</p>
+    </section>
+
+    <div class="si_sell_wrap">
+      <!-- 预约卖车表单 -->
+      <section class="si_block">
+        <h2>预约卖车</h2>
+
+        <div class="si_form_row">
+          <label for="si_sell_brand">车辆品牌</label>
+          <select class="si_input" id="si_sell_brand">
+            <option value="">请选择品牌</option>
+            <option>大众</option>
+            <option>丰田</option>
+            <option>本田</option>
+            <option>比亚迪</option>
+            <option>特斯拉</option>
+            <option>宝马</option>
+            <option>奥迪</option>
+            <option>五菱</option>
+            <option>日产</option>
+            <option>吉利</option>
+            <option>奔驰</option>
+            <option>别克</option>
+          </select>
+        </div>
+
+        <div class="si_form_row">
+          <label for="si_sell_model">车型</label>
+          <input class="si_input" id="si_sell_model" type="text" placeholder="例如：朗逸 2021款 280TSI" />
+        </div>
+
+        <div class="si_form_row">
+          <label for="si_sell_mileage">表显里程（万公里）</label>
+          <input class="si_input" id="si_sell_mileage" type="number" min="0" step="0.1" placeholder="例如：3.2" />
+        </div>
+
+        <div class="si_form_row">
+          <label for="si_sell_phone">手机号</label>
+          <input class="si_input" id="si_sell_phone" type="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+        </div>
+
+        <div class="si_form_row">
+          <label for="si_sell_code">验证码</label>
+          <div class="si_code_row">
+            <input class="si_input" id="si_sell_code" type="text" maxlength="6" placeholder="请输入验证码" />
+            <button class="si_code_btn" id="si_code_btn" type="button">获取验证码</button>
+          </div>
+        </div>
+
+        <button class="si_btn_green" id="si_sell_submit" type="button">提交卖车信息</button>
+      </section>
+
+      <!-- 卖车优势 -->
+      <aside class="si_block">
+        <h2>为什么选择我们</h2>
+        <ul class="si_sell_aside">
+          <li><i></i>个人买家出价更高，平均多卖 10%</li>
+          <li><i></i>全程代办过户，车主无需跑腿</li>
+          <li><i></i>0 服务费卖车，成交才收费</li>
+          <li><i></i>最快一天成交，当天可打款</li>
+          <li><i></i>259 项专业检测，车况透明</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="si_block">
+      <h2>卖车流程</h2>
+      <div class="si_steps">
+        <div class="si_step">
+          <div class="si_step_no">1</div>
+          <b>提交车况</b>
+          <p>填写品牌、车型、里程与联系方式，1 分钟内完成预约。</p>
+        </div>
+        <div class="si_step">
+          <div class="si_step_no">2</div>
+          <b>免费检测</b>
+          <p>检测师上门或到店检测，生成 259 项车况报告。</p>
+        </div>
+        <div class="si_step">
+          <div class="si_step_no">3</div>
+          <b>买家出价</b>
+          <p>全国个人买家在线竞价，价高者得。</p>
+        </div>
+        <div class="si_step">
+          <div class="si_step_no">4</div>
+          <b>过户成交</b>
+          <p>平台代办过户手续，最快当天完成打款。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+
+  <div class="si_toast" id="si_toast" hidden></div>
+
+  <script src="js/sell.js"></script>
+</body>
+</html>

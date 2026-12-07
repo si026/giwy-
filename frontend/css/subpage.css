@@ -1,0 +1,529 @@
+/* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 子页面统一样式：绿色系（瓜子二手车风格）——车源列表/详情/直卖场/卖车/常见问题/关于我们 */
+
+:root {
+  --si_green: #00b25a;
+  --si_green_dark: #009a4d;
+  --si_green_light: #e9f8f0;
+  --si_text: #1f2329;
+  --si_text2: #5f6670;
+  --si_text3: #9aa1ac;
+  --si_border: #e6e8ec;
+  --si_bg: #f6f8f7;
+  --si_shadow: 0 4px 18px rgba(31, 45, 61, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: var(--si_bg);
+  color: var(--si_text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ================= 顶栏 ================= */
+.si_cars_header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.si_cars_bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.si_cars_logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.si_cars_logo span {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--si_green);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.si_cars_logo em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--si_text3);
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+
+.si_cars_nav { display: flex; gap: 4px; margin-left: auto; }
+
+.si_cars_nav a {
+  position: relative;
+  padding: 7px 14px;
+  font-size: 14px;
+  color: var(--si_text2);
+  border-radius: 6px;
+  transition: 0.18s;
+}
+
+.si_cars_nav a:hover { color: var(--si_green); background: var(--si_green_light); }
+
+.si_cars_nav a.si_active { color: var(--si_green); font-weight: 600; }
+
+.si_cars_nav a.si_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--si_green);
+}
+
+/* ================= 主体 ================= */
+.si_cars_main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 18px 40px;
+}
+
+.si_cars_hero { text-align: center; margin-bottom: 20px; }
+
+.si_cars_hero h1 {
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: var(--si_text);
+}
+
+.si_cars_hero h1 b { color: var(--si_green); }
+
+.si_cars_hero p { margin-top: 8px; font-size: 13.5px; color: var(--si_text2); }
+
+/* ================= 筛选 ================= */
+.si_cars_filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--si_shadow);
+  margin-bottom: 16px;
+}
+
+.si_cars_filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--si_text2);
+}
+
+.si_cars_filter select,
+.si_cars_filter input {
+  height: 36px;
+  min-width: 140px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: var(--si_text);
+  background: #fff;
+  border: 1px solid #dcdfe3;
+  border-radius: 5px;
+  outline: none;
+}
+
+.si_cars_filter select:focus,
+.si_cars_filter input:focus { border-color: var(--si_green); }
+
+.si_filter_keyword { flex: 1; min-width: 200px; }
+.si_filter_keyword input { width: 100%; }
+
+.si_filter_btn {
+  height: 36px;
+  padding: 0 26px;
+  font-size: 14px;
+  color: #fff;
+  background: var(--si_green);
+  border: none;
+  border-radius: 5px;
+  transition: 0.18s;
+}
+
+.si_filter_btn:hover { background: var(--si_green_dark); }
+
+/* ================= 列表 ================= */
+.si_cars_count { font-size: 13px; color: var(--si_text2); margin-bottom: 14px; }
+.si_cars_count b { color: var(--si_green); }
+
+.si_cars_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.si_car_card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--si_border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: si_card_in 0.4s ease both;
+}
+
+.si_car_card:hover {
+  transform: translateY(-4px);
+  border-color: #bfe9d0;
+  box-shadow: 0 14px 30px rgba(0, 140, 80, 0.12);
+}
+
+.si_car_cover {
+  height: 126px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, #00b25a, #007c3e);
+}
+
+.si_car_cover.si_alt1 { background: linear-gradient(135deg, #26c077, #0a8f4c); }
+.si_car_cover.si_alt2 { background: linear-gradient(135deg, #0d9f6e, #07604a); }
+.si_car_cover.si_alt3 { background: linear-gradient(135deg, #57c48b, #1f8a58); }
+
+.si_car_body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+
+.si_car_title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 42px;
+}
+
+.si_car_meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--si_text2); }
+
+.si_car_meta span {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f2f4f6;
+}
+
+.si_car_price_row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px; }
+
+.si_car_price { font-size: 21px; font-weight: 800; color: var(--si_green); }
+.si_car_price small { font-size: 12px; font-weight: 400; margin-left: 2px; }
+
+.si_car_city { font-size: 12px; color: var(--si_text3); }
+
+.si_cars_empty { margin-top: 24px; text-align: center; font-size: 14px; color: var(--si_text3); padding: 46px 0; }
+
+.si_car_skeleton {
+  height: 262px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #eef1f3 20%, #f7f9fa 40%, #eef1f3 60%);
+  background-size: 200% 100%;
+  animation: si_shimmer 1.3s infinite linear;
+}
+
+@keyframes si_shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes si_card_in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= 详情 ================= */
+.si_detail_main { max-width: 880px; margin: 0 auto; padding: 26px 18px 46px; }
+
+.si_detail_back {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--si_green);
+  margin-bottom: 14px;
+}
+
+.si_detail_back:hover { text-decoration: underline; }
+
+.si_detail_card {
+  background: #fff;
+  border: 1px solid var(--si_border);
+  border-radius: 12px;
+  padding: 24px 26px 26px;
+  box-shadow: var(--si_shadow);
+}
+
+.si_detail_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px dashed #eef0f2;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.si_detail_head h1 { font-size: 22px; line-height: 1.45; }
+
+.si_detail_price {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--si_green);
+  white-space: nowrap;
+}
+
+.si_detail_price small { font-size: 13px; font-weight: 400; }
+
+.si_detail_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.si_detail_item {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f8faf9;
+  border: 1px solid #eef1f0;
+}
+
+.si_detail_item span { display: block; font-size: 11.5px; color: var(--si_text3); margin-bottom: 4px; }
+.si_detail_item b { font-size: 14px; }
+
+.si_detail_desc { font-size: 14px; line-height: 1.95; color: var(--si_text2); }
+
+.si_detail_tip {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #157a4a;
+  background: var(--si_green_light);
+  border: 1px solid #cdeedb;
+}
+
+.si_detail_error { text-align: center; padding: 56px 20px; color: #c0392b; font-size: 14px; }
+
+/* ================= 通用卡片/标题 ================= */
+.si_block { background: #fff; border: 1px solid var(--si_border); border-radius: 12px; padding: 22px 24px; box-shadow: var(--si_shadow); margin-bottom: 18px; }
+.si_block h2 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.si_block h2::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--si_green); }
+.si_block p { font-size: 13.5px; color: var(--si_text2); line-height: 1.9; }
+
+/* ================= 卖车页 ================= */
+.si_sell_wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+
+.si_form_row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.si_form_row label { font-size: 12.5px; color: var(--si_text2); }
+
+.si_input {
+  height: 38px;
+  border: 1px solid #dcdfe3;
+  border-radius: 5px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  outline: none;
+  color: var(--si_text);
+  background: #fff;
+}
+
+.si_input:focus { border-color: var(--si_green); }
+
+.si_code_row { display: flex; gap: 8px; }
+.si_code_row .si_input { flex: 1; }
+
+.si_code_btn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--si_green);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--si_green);
+  font-size: 12.5px;
+}
+
+.si_code_btn:disabled { border-color: #dcdfe3; color: var(--si_text3); cursor: not-allowed; }
+
+.si_btn_green {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 5px;
+  background: var(--si_green);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.si_btn_green:hover { background: var(--si_green_dark); }
+
+.si_sell_aside li {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #eef0f2;
+  font-size: 13.5px;
+  color: var(--si_text2);
+}
+
+.si_sell_aside li:last-child { border-bottom: none; }
+
+.si_sell_aside i {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--si_green_light);
+  border: 1.5px solid var(--si_green);
+  position: relative;
+  margin-top: 2px;
+}
+
+.si_sell_aside i::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 4px;
+  height: 8px;
+  border-right: 1.8px solid var(--si_green);
+  border-bottom: 1.8px solid var(--si_green);
+  transform: rotate(42deg);
+}
+
+/* 流程 */
+.si_steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.si_step { background: #fff; border: 1px solid var(--si_border); border-radius: 10px; padding: 18px 16px; box-shadow: var(--si_shadow); }
+
+.si_step_no {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--si_green_light);
+  color: var(--si_green);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.si_step b { font-size: 14.5px; display: block; margin-bottom: 6px; }
+.si_step p { font-size: 12.5px; color: var(--si_text2); line-height: 1.75; }
+
+/* ================= 常见问题 ================= */
+.si_faq { background: #fff; border: 1px solid var(--si_border); border-radius: 10px; margin-bottom: 10px; box-shadow: var(--si_shadow); }
+
+.si_faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.si_faq summary::-webkit-details-marker { display: none; }
+.si_faq summary::after { content: "+"; color: var(--si_green); font-size: 18px; font-weight: 400; }
+.si_faq[open] summary::after { content: "−"; }
+
+.si_faq p { padding: 0 18px 16px; font-size: 13.5px; color: var(--si_text2); line-height: 1.9; }
+
+/* ================= 关于我们 ================= */
+.si_about_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.si_about_item { background: #f8faf9; border: 1px solid #eef1f0; border-radius: 8px; padding: 14px 16px; }
+.si_about_item span { display: block; font-size: 12px; color: var(--si_text3); margin-bottom: 4px; }
+.si_about_item b { font-size: 14px; }
+
+.si_about_links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+.si_about_links a {
+  padding: 9px 18px;
+  border: 1px solid var(--si_green);
+  border-radius: 6px;
+  color: var(--si_green);
+  font-size: 13.5px;
+  transition: 0.18s;
+}
+
+.si_about_links a:hover { background: var(--si_green); color: #fff; }
+
+/* ================= 页脚 ================= */
+.si_cars_footer {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--si_text3);
+  padding: 22px 18px 30px;
+  line-height: 2;
+  border-top: 1px solid #eef0f2;
+  margin-top: 10px;
+}
+
+/* ================= 提示 ================= */
+.si_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  background: rgba(31, 35, 41, 0.9);
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  z-index: 99;
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 960px) {
+  .si_cars_grid { grid-template-columns: repeat(2, 1fr); }
+  .si_sell_wrap { grid-template-columns: 1fr; }
+  .si_steps { grid-template-columns: repeat(2, 1fr); }
+  .si_about_grid { grid-template-columns: repeat(2, 1fr); }
+  .si_detail_grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .si_cars_grid { grid-template-columns: 1fr; }
+  .si_cars_bar { gap: 10px; }
+  .si_cars_nav { gap: 0; overflow-x: auto; }
+  .si_cars_nav a { padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
+  .si_detail_head { flex-direction: column; }
+  .si_detail_grid, .si_about_grid, .si_steps { grid-template-columns: 1fr; }
+}

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
-<!-- 页面：二手车车源详情（detail 页，不在首页导航中列出） -->
+<!-- 页面：车源详情（detail 页） -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>车源详情 · 瓜子二手车</title>
-  <link rel="stylesheet" href="css/cars.css" />
+  <link rel="stylesheet" href="css/subpage.css" />
 </head>
 <body>
   <header class="si_cars_header">
@@ -14,8 +14,11 @@
       <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
       <nav class="si_cars_nav">
         <a href="./index.html">首页</a>
-        <a href="./cars.html">车源列表</a>
-        <a href="./database.html">数据库测试</a>
+        <a href="./sell.html">高价卖车</a>
+        <a class="si_active" href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
       </nav>
     </div>
   </header>
@@ -27,7 +30,9 @@
     </div>
   </main>
 
-  <footer class="si_cars_footer">瓜子二手车（模仿）· 司雅博 24001011026 · 数据来源：MySQL si_car 表</footer>
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 数据来源：Supabase si_car 表
+  </footer>
 
   <script src="js/car-detail.js"></script>
 </body>

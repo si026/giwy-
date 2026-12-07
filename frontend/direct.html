@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：直卖场（个人车源直卖，最新上架优先） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>直卖场 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+</head>
+<body>
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a class="si_active" href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_cars_main">
+    <section class="si_cars_hero">
+      <h1>直卖场 · <b>个人车源直卖</b></h1>
+      <p>没有中间商赚差价，车主直接卖给个人买家，最新上架车源优先展示</p>
+    </section>
+
+    <section class="si_cars_filter">
+      <label>
+        <span>品牌</span>
+        <select id="si_filter_brand">
+          <option value="">全部品牌</option>
+        </select>
+      </label>
+      <label>
+        <span>排序</span>
+        <select id="si_filter_sort">
+          <option value="si_new">最新上架</option>
+          <option value="si_price_asc">价格从低到高</option>
+          <option value="si_price_desc">价格从高到低</option>
+          <option value="si_mileage_asc">里程从少到多</option>
+        </select>
+      </label>
+      <label class="si_filter_keyword">
+        <span>关键词</span>
+        <input id="si_filter_keyword" type="text" placeholder="车型 / 城市，如：Model 3、杭州" />
+      </label>
+      <button id="si_filter_btn" class="si_filter_btn" type="button">筛选</button>
+    </section>
+
+    <p class="si_cars_count" id="si_cars_count">正在加载车源…</p>
+
+    <section class="si_cars_grid" id="si_cars_grid"></section>
+
+    <div class="si_cars_empty" id="si_cars_empty" hidden>没有找到符合条件的车源，换个条件试试</div>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 数据来源：Supabase si_car 表
+  </footer>
+
+  <script src="js/cars.js"></script>
+</body>
+</html>

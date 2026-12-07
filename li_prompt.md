@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-07 | 不要测试数据库页面，首页的高价卖车、买车等组件，点击就要跳转不同页面 都是同色系绿色（删除 database.html 及入口，新增 sell.html / direct.html / faq.html / about.html 独立页面，全站统一绿色系样式 css/subpage.css） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 照这页的形式做 / 首页一模一样（参照瓜子二手车官网首页截图重做 frontend/index.html：顶部搜索栏与导航、绿色标语首屏、我要买车/我要卖车双卡片、品牌/价格/能源筛选联动 /api/cars、卖车表单校验、页脚保留姓名学号与页面入口） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 不用mysql用supbase（数据库改为 Supabase：后端改用 @supabase/supabase-js，接口 /api/cars 等保持不变，database.html 改为 Supabase 连接测试，文档同步更新） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 我这是新项目 我的项目是瓜子二手车（据此将项目主题调整为瓜子二手车模仿站：首页项目信息、车源列表/详情页、后端 si_car 车源表与 /api/cars 接口、数据库与接口文档同步调整） | DeepSeek-V4.1-Flash |

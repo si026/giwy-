@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
-<!-- 页面：二手车车源列表（数据来自 MySQL /api/cars） -->
+<!-- 页面：买车（车源列表，数据来自 Supabase /api/cars） -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>车源列表 · 瓜子二手车</title>
-  <link rel="stylesheet" href="css/cars.css" />
+  <title>买车 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
 </head>
 <body>
   <header class="si_cars_header">
@@ -14,15 +14,18 @@
       <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
       <nav class="si_cars_nav">
         <a href="./index.html">首页</a>
-        <a class="si_active" href="./cars.html">车源列表</a>
-        <a href="./database.html">数据库测试</a>
+        <a href="./sell.html">高价卖车</a>
+        <a class="si_active" href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
       </nav>
     </div>
   </header>
 
   <main class="si_cars_main">
     <section class="si_cars_hero">
-      <h1>严选好车 · 一车一况</h1>
+      <h1>严选好车 · <b>一车一况</b></h1>
       <p>全部车源均提供检测报告与过户协助，支持全国物流送车</p>
     </section>
 
@@ -52,14 +55,14 @@
 
     <p class="si_cars_count" id="si_cars_count">正在加载车源…</p>
 
-    <!-- 车源卡片 -->
     <section class="si_cars_grid" id="si_cars_grid"></section>
 
-    <!-- 空状态 -->
     <div class="si_cars_empty" id="si_cars_empty" hidden>没有找到符合条件的车源，换个条件试试</div>
   </main>
 
-  <footer class="si_cars_footer">瓜子二手车（模仿）· 司雅博 24001011026 · 数据来源：MySQL si_car 表</footer>
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 数据来源：Supabase si_car 表
+  </footer>
 
   <script src="js/cars.js"></script>
 </body>

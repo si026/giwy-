@@ -21,10 +21,12 @@ li_prompt.md              提示词记录（只追加）
 start.bat                 一键启动后端服务
 frontend/                 前端页面
   index.html              首页（模仿瓜子二手车官网：搜索、我要买车/我要卖车双卡片、Canvas 动画）
-  cars.html               车源列表（品牌筛选 / 搜索 / 排序）
+  cars.html               买车（车源列表：品牌筛选 / 搜索 / 排序）
+  direct.html             直卖场（个人车源直卖，最新上架优先）
+  sell.html               高价卖车（卖车流程 + 预约表单）
+  faq.html                常见问题
+  about.html              关于我们（项目信息与页面入口）
   car-detail.html         车源详情（detail 页，不列入首页导航）
-  database.html           数据库连接测试
-  chat.html               AI 智能助手（附加功能）
   css/ js/ images/ fonts/ 样式、脚本与静态资源
 backend/                  后端
   app.js                  Express 入口
@@ -53,10 +55,13 @@ node app.js
 
 | 页面 | 地址 | 说明 |
 |---|---|---|
-| 首页 | /index.html | 姓名、学号、项目信息、页面导航、Canvas 粒子动画 |
-| 车源列表 | /cars.html | 品牌筛选、关键词搜索、价格/里程排序 |
+| 首页 | /index.html | 搜索、绿色标语首屏、买车/卖车双卡片、Canvas 粒子动画 |
+| 高价卖车 | /sell.html | 卖车流程、预约表单（手机号校验 + 验证码倒计时） |
+| 买车 | /cars.html | 车源列表：品牌筛选、关键词搜索、价格/里程排序 |
+| 直卖场 | /direct.html | 个人车源直卖，默认最新上架 |
+| 常见问题 | /faq.html | 折叠式问答 |
+| 关于我们 | /about.html | 姓名学号、技术栈、页面导航 |
 | 车源详情 | /car-detail.html?si_id=1 | 单车源完整信息 |
-| 数据库连接测试 | /database.html | 验证 Supabase 连接并提示成功/失败 |
 
 > `frontend/news.html`、`frontend/chat.html` 为前期练习遗留页面，不属于本项目导航。
 

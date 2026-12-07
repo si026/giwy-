@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：常见问题 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+</head>
+<body>
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a class="si_active" href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_cars_main">
+    <section class="si_cars_hero">
+      <h1>常见问题</h1>
+      <p>买车、卖车过程中最常被问到的问题，点击标题展开查看答案</p>
+    </section>
+
+    <details class="si_faq" open>
+      <summary>车源信息是真实的吗？</summary>
+      <p>本页面为课程练习作品，车源数据来自项目自建的 Supabase 数据库 si_car 表，共 12 台车源，均为模拟数据，仅用于展示筛选、排序与详情功能。</p>
+    </details>
+
+    <details class="si_faq">
+      <summary>如何按品牌、价格或能源类型筛选车源？</summary>
+      <p>在首页「我要买车」区域点击热门品牌、价格区间或能源类型，会带着对应条件跳转到买车页面；也可以在买车页使用品牌下拉框、排序下拉框和关键词搜索框组合筛选。</p>
+    </details>
+
+    <details class="si_faq">
+      <summary>直卖场和买车页面有什么区别？</summary>
+      <p>买车页展示全部在售车源并支持完整筛选；直卖场聚焦个人车源直卖场景，默认按最新上架排序，强调没有中间商赚差价。</p>
+    </details>
+
+    <details class="si_faq">
+      <summary>卖车流程需要多久？</summary>
+      <p>在「高价卖车」页提交车况后，依次经过免费检测、买家出价、过户成交三个环节。正常情况下最快一天可以完成成交并打款。</p>
+    </details>
+
+    <details class="si_faq">
+      <summary>卖车页面的表单会真的提交吗？</summary>
+      <p>不会。当前为课程演示版本，表单仅在前端做手机号与验证码校验并给出提示，没有接入真实的评估与交易服务。</p>
+    </details>
+
+    <details class="si_faq">
+      <summary>项目使用了哪些技术？</summary>
+      <p>前端使用原生 HTML、CSS、JavaScript；后端使用 Node.js + Express 提供 /api 接口；数据库使用 Supabase（PostgreSQL），后端通过 @supabase/supabase-js 访问。</p>
+    </details>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+</body>
+</html>
