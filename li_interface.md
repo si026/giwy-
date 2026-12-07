@@ -245,9 +245,22 @@
 | 订单 | `GET/POST /api/admin/orders`，`PUT/DELETE /api/admin/orders/:si_id` |
 
 - 列表参数：`page`、`pageSize`、`si_keyword`
-- 列表响应示例：
-```json
-{ "code": 0, "msg": "查询成功", "data": { "list": [], "total": 12, "page": 1, "pageSize": 10 } }
-```
+- 修改时间：2026-12-07
 
+---
+
+## 2026-12-07 AI 选车助手接口
+
+### 9. AI 对话
+- 路径：`POST /api/ai/chat`（公开）
+- 说明：服务端从 `si_car` 表读取车源生成上下文，调用 SiliconFlow `deepseek-ai/DeepSeek-V4-Flash` 模型；密钥仅存于 `backend/.env` 的 `SILICONFLOW_API_KEY`，不下发前端
+- 请求参数：
+```json
+{ "si_messages": [ { "role": "user", "content": "预算10万左右，家用代步，推荐哪两台？" } ] }
+```
+- 响应示例：
+```json
+{ "code": 0, "msg": "生成成功", "data": { "si_reply": "根据您“10万左右、家用代步”的需求，为您推荐：\n1. 比亚迪 秦PLUS …\n2. 大众 朗逸 …" } }
+```
+- 响应头/编码：JSON，UTF-8；单次请求超时 40 秒
 - 修改时间：2026-12-07

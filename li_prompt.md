@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-07 | SiliconFlow key 在哪找 / sk-***（新增 AI 选车助手：后端 /api/ai/chat 读取车源上下文调用 deepseek-ai/DeepSeek-V4-Flash，密钥写入 backend/.env；新增 ai.html 对话页，支持快捷提问与本地记录，浏览器联调通过） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 按照项目指导书看是否符合要求（对照 20 项评分标准自查：补充参考截图 docs/、后台页脚、清理无关文件 news/chat/vendor/database.md，README 增加 JS 效果与动画清单） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 这些组件我都需要有页面跳转（截图顶部：添加到桌面 / Global / 小程序 / 下载APP；新增 desktop.html、global.html、mini.html、app.html 四个独立页面并把首页入口改为真实跳转） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 要按指导书完整补齐（新增 si_user/si_order 表与 8 用户/10 订单测试数据，后端 scrypt 密码加密 + JWT 登录鉴权、车源/用户/订单三实体 CRUD、搜索、分页、统计接口，前端登录/注册/个人中心 + ECharts 仪表盘 + 后台管理页、本地 SVG 图标、轮播/本地存储/滚动监听效果） | DeepSeek-V4.1-Flash |

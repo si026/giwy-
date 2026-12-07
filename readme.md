@@ -48,6 +48,7 @@ frontend/                 前端页面
   global.html             Global（海外版介绍）
   mini.html               小程序（扫码入口）
   app.html                下载 APP
+  ai.html                 AI 选车助手（大模型对话）
   css/ js/ images/ fonts/ 样式、脚本与静态资源（图标为本地 SVG Sprite）
   js/vendor/echarts.min.js  本地 ECharts（非 CDN 引用）
 backend/                  后端
@@ -93,6 +94,7 @@ node app.js
 | Global | /global.html | 海外版介绍（英文文案） |
 | 小程序 | /mini.html | 小程序扫码入口与特点 |
 | 下载APP | /app.html | APP 下载与功能说明 |
+| AI 选车助手 | /ai.html | 基于站内车源的大模型选车对话 |
 | 后台仪表盘 | /admin.html | 统计卡 + 品牌柱状图 + 7 天趋势 + 状态环形图（ECharts） |
 | 后台-车源管理 | /admin-cars.html | 增删改查 + 搜索 + 分页 |
 | 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
@@ -117,9 +119,16 @@ node app.js
 | GET | /api/admin/stats | 仪表盘统计（需管理员） |
 | GET/POST/PUT/DELETE | /api/admin/cars | 车源管理 CRUD（需管理员） |
 | GET/POST/PUT/DELETE | /api/admin/users | 用户管理 CRUD（需管理员） |
+| POST | /api/ai/chat | AI 选车助手对话（服务端调用大模型） |
 | GET/POST/PUT/DELETE | /api/admin/orders | 订单管理 CRUD（需管理员） |
 
 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功；未登录返回 `code=401`。
+
+## AI 选车助手（大模型调用）
+
+- 目的：让用户用自然语言描述预算与用车需求，获得基于站内真实车源的推荐
+- 方式：前端 `ai.html` 提交对话 → 后端 `/api/ai/chat` 读取 `si_car` 表生成车源上下文 → 服务端携带 `SILICONFLOW_API_KEY` 调用 SiliconFlow Chat Completions（`deepseek-ai/DeepSeek-V4-Flash`）→ 返回推荐结果；密钥只存在 `backend/.env`，不会下发浏览器
+- 效果：输入「预算 10 万左右，家用代步」可返回 2–3 台匹配车源及价格、里程、能源类型等推荐理由；对话记录保存在 localStorage，可清空
 
 ## 参考还原说明
 

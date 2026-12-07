@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：AI 选车助手（调用服务端 /api/ai/chat，大模型为 SiliconFlow DeepSeek） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 选车助手 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+  <link rel="stylesheet" href="css/ai.css" />
+</head>
+<body>
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a class="si_active" href="./ai.html">AI选车</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_ai_main">
+    <section class="si_cars_hero" style="margin-bottom: 18px;">
+      <h1>AI 选车助手</h1>
+      <p>告诉我预算和用车需求，我会基于站内 12 台真实车源帮你挑车</p>
+    </section>
+
+    <section class="si_ai_card">
+      <div class="si_ai_head">
+        <span class="si_ai_dot"></span>
+        <b>瓜子 AI 选车助手</b>
+        <small>基于站内车源数据 · DeepSeek 模型</small>
+        <button class="si_ai_clear" id="si_ai_clear" type="button">清空对话</button>
+      </div>
+
+      <div class="si_ai_msgs" id="si_ai_msgs"></div>
+
+      <div class="si_ai_quick" id="si_ai_quick">
+        <button type="button" data-q="预算 10 万左右，家用代步，推荐哪几台？">预算 10 万左右家用车</button>
+        <button type="button" data-q="站内有纯电动车吗？续航和里程怎么样？">想买纯电动车</button>
+        <button type="button" data-q="家用七座 MPV 有什么推荐？">家用七座 MPV</button>
+        <button type="button" data-q="20 万以内想要豪华品牌，有什么选择？">20 万内豪华品牌</button>
+      </div>
+
+      <div class="si_ai_input">
+        <textarea id="si_ai_text" rows="1" maxlength="500" placeholder="例如：预算 8-12 万，想要省油的家用轿车，坐标杭州"></textarea>
+        <button id="si_ai_send" type="button">发送</button>
+      </div>
+    </section>
+
+    <p class="si_ai_note">AI 回答由大模型生成，仅供参考；车源价格与车况以车源列表页为准。</p>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+
+  <script src="js/ai.js"></script>
+  <script src="js/subpage.js"></script>
+</body>
+</html>

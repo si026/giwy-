@@ -14,6 +14,7 @@ const {
   si_adminStats,
 } = require('../controllers/si_admin_controller');
 const { si_requireAuth, si_requireAdmin } = require('../middleware/si_auth');
+const { si_aiChat } = require('../controllers/si_ai_controller');
 
 // 健康检查
 si_router.get('/health', (si_req, si_res) => {
@@ -27,6 +28,9 @@ si_router.get('/cars/:si_id', si_carDetail);
 
 // 数据库连接测试（调试用）
 si_router.post('/db/test', si_testDb);
+
+// AI 选车助手（大模型调用在服务端完成）
+si_router.post('/ai/chat', si_aiChat);
 
 // 注册 / 登录 / 个人资料
 si_router.post('/auth/register', si_register);
