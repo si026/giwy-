@@ -44,6 +44,10 @@ frontend/                 前端页面
   admin-users.html        后台-用户管理
   admin-orders.html       后台-订单管理
   car-detail.html         车源详情（detail 页，不列入首页导航）
+  desktop.html            添加到桌面（安装指引）
+  global.html             Global（海外版介绍）
+  mini.html               小程序（扫码入口）
+  app.html                下载 APP
   css/ js/ images/ fonts/ 样式、脚本与静态资源（图标为本地 SVG Sprite）
   js/vendor/echarts.min.js  本地 ECharts（非 CDN 引用）
 backend/                  后端
@@ -85,6 +89,10 @@ node app.js
 | 登录 | /login.html | 图形验证码、表单校验、token 保持 |
 | 注册 | /register.html | 用户名/手机号/邮箱正则校验 |
 | 个人中心 | /profile.html | 我的资料、我的订单、修改密码 |
+| 添加到桌面 | /desktop.html | 浏览器安装指引 |
+| Global | /global.html | 海外版介绍（英文文案） |
+| 小程序 | /mini.html | 小程序扫码入口与特点 |
+| 下载APP | /app.html | APP 下载与功能说明 |
 | 后台仪表盘 | /admin.html | 统计卡 + 品牌柱状图 + 7 天趋势 + 状态环形图（ECharts） |
 | 后台-车源管理 | /admin-cars.html | 增删改查 + 搜索 + 分页 |
 | 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
