@@ -19,6 +19,49 @@
   };
   const si_urlBrand = si_urlParams.get('si_brand') || '';
 
+  /* ---------- 搜索历史（localStorage 本地存储） ---------- */
+  const SI_HISTORY_KEY = 'si_search_history';
+  const si_historyBox = document.getElementById('si_history');
+
+  function si_getHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(SI_HISTORY_KEY) || '[]');
+    } catch (si_e) {
+      return [];
+    }
+  }
+
+  function si_addHistory(si_keyword) {
+    if (!si_keyword) return;
+    const si_list = si_getHistory().filter((si_item) => si_item !== si_keyword);
+    si_list.unshift(si_keyword);
+    localStorage.setItem(SI_HISTORY_KEY, JSON.stringify(si_list.slice(0, 5)));
+  }
+
+  function si_renderHistory() {
+    if (!si_historyBox) return;
+    const si_list = si_getHistory();
+    if (!si_list.length) {
+      si_historyBox.hidden = true;
+      return;
+    }
+    si_historyBox.hidden = false;
+    si_historyBox.innerHTML = '<b>搜索历史：</b>' + si_list
+      .map((si_word) => `<button type="button" data-word="${si_word}">${si_word}</button>`)
+      .join('') + '<button type="button" class="si_clear">清空</button>';
+
+    si_historyBox.querySelectorAll('[data-word]').forEach((si_btn) => {
+      si_btn.addEventListener('click', () => {
+        si_keywordInput.value = si_btn.dataset.word;
+        si_loadCars();
+      });
+    });
+    si_historyBox.querySelector('.si_clear').addEventListener('click', () => {
+      localStorage.removeItem(SI_HISTORY_KEY);
+      si_renderHistory();
+    });
+  }
+
   function si_escape(si_text) {
     const si_div = document.createElement('div');
     si_div.textContent = si_text ?? '';
@@ -63,7 +106,11 @@
       if (si_v) si_params.set(si_k, si_v);
     });
     const si_keyword = si_keywordInput.value.trim();
-    if (si_keyword) si_params.set('si_keyword', si_keyword);
+    if (si_keyword) {
+      si_params.set('si_keyword', si_keyword);
+      si_addHistory(si_keyword);
+      si_renderHistory();
+    }
 
     try {
       const si_res = await fetch('/api/cars?' + si_params.toString());
@@ -122,5 +169,6 @@
   si_sortSelect.addEventListener('change', si_loadCars);
 
   si_loadBrands();
+  si_renderHistory();
   si_loadCars();
 })();

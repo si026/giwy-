@@ -1,0 +1,118 @@
+/* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 后台管理样式（绿色系，左侧导航 + 内容区） */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #f3f6f4; color: #1f2329; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+.si_admin_layout { display: flex; min-height: 100vh; }
+
+/* 侧栏 */
+.si_admin_side {
+  width: 208px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e8ece9;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.si_admin_logo { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; padding: 0 8px 18px; }
+.si_admin_logo span { width: 30px; height: 30px; border-radius: 8px; background: #00b25a; color: #fff; font-size: 11px; display: grid; place-items: center; }
+
+.si_admin_side a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: #5f6670;
+}
+
+.si_admin_side a svg { width: 17px; height: 17px; }
+.si_admin_side a:hover { background: #f2fbf6; color: #00a854; }
+.si_admin_side a.si_on { background: #e9f8f0; color: #009a4d; font-weight: 600; }
+
+.si_admin_side_bottom { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #eef1ef; font-size: 12px; color: #8a939e; }
+.si_admin_side_bottom b { display: block; color: #1f2329; font-size: 13px; margin-bottom: 6px; }
+.si_admin_side_bottom button { width: 100%; height: 32px; border: 1px solid #dcdfe3; background: #fff; border-radius: 6px; font-size: 12.5px; color: #5f6670; }
+.si_admin_side_bottom button:hover { border-color: #00b25a; color: #00b25a; }
+
+/* 主区 */
+.si_admin_body { flex: 1; padding: 24px 28px 40px; min-width: 0; }
+.si_admin_title { font-size: 21px; margin-bottom: 6px; }
+.si_admin_sub { font-size: 13px; color: #7b8490; margin-bottom: 20px; }
+
+/* 统计卡 */
+.si_stat_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.si_stat_card { background: #fff; border: 1px solid #e8ece9; border-radius: 10px; padding: 16px 18px; }
+.si_stat_card span { font-size: 12.5px; color: #7b8490; }
+.si_stat_card b { display: block; font-size: 26px; margin-top: 8px; color: #009a4d; }
+.si_stat_card small { font-size: 12px; color: #9aa1ac; font-weight: 400; margin-left: 3px; }
+
+/* 图表卡 */
+.si_chart_grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+.si_chart_card { background: #fff; border: 1px solid #e8ece9; border-radius: 10px; padding: 16px 18px; }
+.si_chart_card h3 { font-size: 14.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+.si_chart_card h3::before { content: ""; width: 3px; height: 15px; background: #00b25a; border-radius: 2px; }
+.si_chart_box { width: 100%; height: 300px; }
+
+/* 工具条 */
+.si_toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.si_toolbar input { height: 36px; width: 260px; padding: 0 12px; border: 1px solid #dcdfe3; border-radius: 6px; font-size: 13px; outline: none; }
+.si_toolbar input:focus { border-color: #00b25a; }
+.si_toolbar .si_primary { height: 36px; padding: 0 18px; border: none; border-radius: 6px; background: #00b25a; color: #fff; font-size: 13.5px; }
+.si_toolbar .si_primary:hover { background: #009a4d; }
+.si_toolbar .si_ghost { height: 36px; padding: 0 16px; border: 1px solid #dcdfe3; background: #fff; border-radius: 6px; font-size: 13px; color: #5f6670; }
+
+/* 表格 */
+.si_table_card { background: #fff; border: 1px solid #e8ece9; border-radius: 10px; overflow: hidden; }
+.si_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.si_table th { text-align: left; padding: 11px 14px; background: #f8faf9; color: #6b7480; font-weight: 500; font-size: 12.5px; white-space: nowrap; }
+.si_table td { padding: 11px 14px; border-top: 1px solid #f1f4f2; color: #4a525c; }
+.si_table td.si_num { color: #009a4d; font-weight: 600; }
+.si_table .si_ops { display: flex; gap: 6px; }
+.si_table .si_ops button { height: 28px; padding: 0 11px; border-radius: 5px; font-size: 12px; border: 1px solid #dcdfe3; background: #fff; color: #5f6670; }
+.si_table .si_ops button:hover { border-color: #00b25a; color: #00b25a; }
+.si_table .si_ops button.si_del:hover { border-color: #e05252; color: #e05252; }
+
+.si_pager { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 12.5px; color: #7b8490; }
+.si_pager_btns { display: flex; gap: 6px; }
+.si_pager_btns button { height: 30px; min-width: 30px; padding: 0 8px; border: 1px solid #dcdfe3; background: #fff; border-radius: 5px; font-size: 12.5px; color: #5f6670; }
+.si_pager_btns button:disabled { opacity: 0.45; cursor: not-allowed; }
+.si_pager_btns button.si_on { border-color: #00b25a; color: #00b25a; background: #f2fbf6; }
+
+/* 弹窗 */
+.si_modal { position: fixed; inset: 0; background: rgba(20, 30, 25, 0.45); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
+.si_modal.si_open { display: flex; }
+.si_modal_box { background: #fff; border-radius: 12px; width: 560px; max-width: 100%; max-height: 88vh; overflow: auto; padding: 22px 24px; }
+.si_modal_box h3 { font-size: 17px; margin-bottom: 16px; }
+.si_modal_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.si_modal_field { display: flex; flex-direction: column; gap: 5px; }
+.si_modal_field.si_full { grid-column: 1 / -1; }
+.si_modal_field label { font-size: 12px; color: #7b8490; }
+.si_modal_field input, .si_modal_field select, .si_modal_field textarea {
+  height: 36px; border: 1px solid #dcdfe3; border-radius: 5px; padding: 0 10px; font-size: 13px; outline: none; font-family: inherit;
+}
+.si_modal_field textarea { height: 74px; padding: 8px 10px; resize: vertical; }
+.si_modal_field input:focus, .si_modal_field select:focus, .si_modal_field textarea:focus { border-color: #00b25a; }
+.si_modal_btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.si_modal_btns button { height: 36px; padding: 0 18px; border-radius: 6px; font-size: 13.5px; }
+.si_modal_btns .si_cancel { border: 1px solid #dcdfe3; background: #fff; color: #5f6670; }
+.si_modal_btns .si_ok { border: none; background: #00b25a; color: #fff; }
+.si_modal_btns .si_ok:hover { background: #009a4d; }
+
+.si_admin_toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(31, 35, 41, 0.9); color: #fff; font-size: 13px; padding: 10px 20px; border-radius: 6px; z-index: 99; }
+
+@media (max-width: 1080px) {
+  .si_stat_grid { grid-template-columns: repeat(2, 1fr); }
+  .si_chart_grid { grid-template-columns: 1fr; }
+  .si_admin_side { width: 170px; }
+}

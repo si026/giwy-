@@ -176,3 +176,78 @@
 ```
 
 - 修改时间：2026-12-07
+
+---
+
+## 2026-12-07 登录鉴权 / 用户订单 / 后台管理接口
+
+所有接口统一返回 `{ "code": 0, "msg": "...", "data": ... }`；需要登录的接口在请求头携带 `Authorization: Bearer <token>`，未登录返回 401。
+
+### 1. 注册
+- 路径：`POST /api/auth/register`（公开）
+- 请求参数（JSON）：
+```json
+{ "si_username": "testuser", "si_password": "123456", "si_nickname": "测试用户", "si_phone": "13900000001", "si_email": "test@example.com" }
+```
+- 响应示例：
+```json
+{ "code": 0, "msg": "注册成功", "data": { "si_token": "eyJhbGciOi...", "si_user": { "si_username": "testuser", "si_nickname": "测试用户", "si_role": "user" } } }
+```
+
+### 2. 登录
+- 路径：`POST /api/auth/login`（公开）
+- 请求参数：
+```json
+{ "si_username": "admin", "si_password": "123456" }
+```
+- 响应示例：
+```json
+{ "code": 0, "msg": "登录成功", "data": { "si_token": "eyJhbGciOi...", "si_user": { "si_id": "uuid", "si_username": "admin", "si_role": "admin" } } }
+```
+
+### 3. 当前用户信息
+- 路径：`GET /api/auth/me`（需登录）
+- 响应示例：
+```json
+{ "code": 0, "msg": "获取成功", "data": { "si_username": "admin", "si_nickname": "管理员", "si_phone": "13800000000", "si_role": "admin" } }
+```
+
+### 4. 修改资料 / 密码
+- 路径：`PUT /api/auth/profile`（需登录）
+- 请求参数（任选）：`si_nickname`、`si_phone`、`si_email`；改密码需 `si_old_password` + `si_new_password`
+
+### 5. 创建订单
+- 路径：`POST /api/orders`（需登录）
+- 请求参数：
+```json
+{ "si_car_id": 3, "si_contact": "13900000001" }
+```
+
+### 6. 我的订单
+- 路径：`GET /api/orders/my`（需登录）
+- 响应示例：
+```json
+{ "code": 0, "msg": "查询成功", "data": { "total": 1, "list": [ { "si_id": 11, "si_price": "12.30", "si_status": "待支付", "si_car": { "si_title": "本田 雅阁 2019款" } } ] } }
+```
+
+### 7. 仪表盘统计
+- 路径：`GET /api/admin/stats`（需管理员）
+- 响应示例：
+```json
+{ "code": 0, "msg": "统计成功", "data": { "si_totals": { "si_cars": 12, "si_users": 8, "si_orders": 10, "si_amount": 114.86, "si_avgPrice": 12.05 }, "si_brandDist": [ { "si_name": "大众", "si_value": 1 } ], "si_statusDist": [ { "si_name": "已完成", "si_value": 4 } ], "si_trend": [ { "si_date": "12-01", "si_count": 1 } ] } }
+```
+
+### 8. 后台三实体 CRUD（均需管理员）
+| 实体 | 接口 |
+|---|---|
+| 车源 | `GET/POST /api/admin/cars`，`PUT/DELETE /api/admin/cars/:si_id` |
+| 用户 | `GET/POST /api/admin/users`，`PUT/DELETE /api/admin/users/:si_id` |
+| 订单 | `GET/POST /api/admin/orders`，`PUT/DELETE /api/admin/orders/:si_id` |
+
+- 列表参数：`page`、`pageSize`、`si_keyword`
+- 列表响应示例：
+```json
+{ "code": 0, "msg": "查询成功", "data": { "list": [], "total": 12, "page": 1, "pageSize": 10 } }
+```
+
+- 修改时间：2026-12-07

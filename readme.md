@@ -8,39 +8,59 @@
 
 前后端分离的二手车交易平台（模仿站）：
 
-- 前端：原生 HTML / CSS / JavaScript（零框架），`frontend/` 目录，首页含 Canvas 粒子背景动画
+- 前端：原生 HTML / CSS / JavaScript（零框架），`frontend/` 目录，首页含 Canvas 粒子动画 + 自动轮播
 - 后端：Node.js + Express，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口固定 **1026**，并以 `express.static` 托管 `frontend/`
-- 数据库：Supabase（PostgreSQL），车源表 `si_car`（表名与字段均以 `si_` 开头），内置 12 条真实业务含义的车源数据；后端通过 `@supabase/supabase-js` 访问
+- 数据库：Supabase（PostgreSQL），三张表 `si_car`（12 条车源）、`si_user`（8 个账号）、`si_order`（10 条订单）；后端通过 `@supabase/supabase-js` 访问
+- 登录鉴权：scrypt 密码加密 + JWT（7 天有效），token 存 localStorage，未登录访问后台自动跳转登录页
+
+## 测试账号
+
+| 用户名 | 密码 | 角色 |
+|---|---|---|
+| admin | 123456 | 管理员（可进入后台） |
+| zhangsan / lisi / wangwu 等 | 123456 | 普通用户 |
 
 ## 目录结构
 
 ```
 AGENTS.md                 开发规范
 readme.md                 项目说明（本文件）
-li_prompt.md              提示词记录（只追加）
+li_prompt.md              提示词记录（只追加，11 条）
+li_interface.md           接口文档（根目录交付版）
+li_database.md            数据库文档（根目录交付版，可完整重建）
 start.bat                 一键启动后端服务
 frontend/                 前端页面
-  index.html              首页（模仿瓜子二手车官网：搜索、我要买车/我要卖车双卡片、Canvas 动画）
-  cars.html               买车（车源列表：品牌筛选 / 搜索 / 排序）
-  direct.html             直卖场（个人车源直卖，最新上架优先）
+  index.html              首页（搜索、绿色标语、买车/卖车双卡片、轮播、Canvas 动画）
+  cars.html               买车（车源列表：品牌筛选 / 搜索 / 排序 / 历史）
+  direct.html             直卖场（个人车源直卖）
   sell.html               高价卖车（卖车流程 + 预约表单）
   faq.html                常见问题
-  about.html              关于我们（项目信息与页面入口）
+  about.html              关于我们
+  login.html              登录（图形验证码）
+  register.html           注册（正则校验 + 图形验证码）
+  profile.html            个人中心（我的资料 / 我的订单 / 修改密码）
+  admin.html              后台仪表盘（ECharts 图表）
+  admin-cars.html         后台-车源管理
+  admin-users.html        后台-用户管理
+  admin-orders.html       后台-订单管理
   car-detail.html         车源详情（detail 页，不列入首页导航）
-  css/ js/ images/ fonts/ 样式、脚本与静态资源
+  css/ js/ images/ fonts/ 样式、脚本与静态资源（图标为本地 SVG Sprite）
+  js/vendor/echarts.min.js  本地 ECharts（非 CDN 引用）
 backend/                  后端
   app.js                  Express 入口
   routes/                 路由（/api）
   controllers/            控制器
-  models/                 数据模型与连接池
-  .env                    Supabase 与端口配置（已加入 .gitignore）
+  middleware/             登录与管理权限校验
+  models/                 数据访问（公开 / 管理端 Supabase 客户端）
+  utils/                  密码加密、JWT
+  .env                    Supabase、JWT 配置（已加入 .gitignore）
   li_interface.md         接口记录（只追加）
   li_database.md          数据库记录（只追加，可完整重建）
 ```
 
 ## 运行方式
 
-1. 在 `backend/.env` 中填写 Supabase 项目的 `SUPABASE_URL` 与 `SUPABASE_KEY`
+1. 在 `backend/.env` 中填写 `SUPABASE_URL`、`SUPABASE_KEY`、`SUPABASE_SERVICE_KEY`、`JWT_SECRET`
 2. 双击根目录 `start.bat`，或手动执行：
 
 ```bash
@@ -51,17 +71,24 @@ node app.js
 
 3. 浏览器访问 <http://localhost:1026>
 
-## 页面
+## 前台页面（8 页 + 后台 4 页）
 
 | 页面 | 地址 | 说明 |
 |---|---|---|
-| 首页 | /index.html | 搜索、绿色标语首屏、买车/卖车双卡片、Canvas 粒子动画 |
+| 首页（一级） | /index.html | 搜索、绿色标语首屏、买车/卖车双卡片、热门轮播、Canvas 粒子动画 |
+| 买车/列表（二级） | /cars.html | 车源列表：品牌筛选、关键词搜索、排序、搜索历史 |
+| 车源详情（三级） | /car-detail.html?si_id=1 | URL 传参加载单车源 |
 | 高价卖车 | /sell.html | 卖车流程、预约表单（手机号校验 + 验证码倒计时） |
-| 买车 | /cars.html | 车源列表：品牌筛选、关键词搜索、价格/里程排序 |
 | 直卖场 | /direct.html | 个人车源直卖，默认最新上架 |
 | 常见问题 | /faq.html | 折叠式问答 |
 | 关于我们 | /about.html | 姓名学号、技术栈、页面导航 |
-| 车源详情 | /car-detail.html?si_id=1 | 单车源完整信息 |
+| 登录 | /login.html | 图形验证码、表单校验、token 保持 |
+| 注册 | /register.html | 用户名/手机号/邮箱正则校验 |
+| 个人中心 | /profile.html | 我的资料、我的订单、修改密码 |
+| 后台仪表盘 | /admin.html | 统计卡 + 品牌柱状图 + 7 天趋势 + 状态环形图（ECharts） |
+| 后台-车源管理 | /admin-cars.html | 增删改查 + 搜索 + 分页 |
+| 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
+| 后台-订单管理 | /admin-orders.html | 增删改查 + 搜索 + 分页 |
 
 > `frontend/news.html`、`frontend/chat.html` 为前期练习遗留页面，不属于本项目导航。
 
@@ -70,9 +97,23 @@ node app.js
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | /api/health | 健康检查 |
-| GET | /api/cars | 车源列表（支持 si_brand、si_keyword、si_sort） |
+| GET | /api/cars | 车源列表（si_brand、si_keyword、si_sort、si_fuel、si_price_min/max） |
 | GET | /api/cars/brands | 品牌统计 |
 | GET | /api/cars/:si_id | 车源详情 |
-| POST | /api/db/test | 数据库连接测试 |
+| POST | /api/auth/register | 注册 |
+| POST | /api/auth/login | 登录（返回 JWT） |
+| GET | /api/auth/me | 当前用户信息（需登录） |
+| PUT | /api/auth/profile | 修改资料 / 密码（需登录） |
+| POST | /api/orders | 创建订单（需登录） |
+| GET | /api/orders/my | 我的订单（需登录） |
+| GET | /api/admin/stats | 仪表盘统计（需管理员） |
+| GET/POST/PUT/DELETE | /api/admin/cars | 车源管理 CRUD（需管理员） |
+| GET/POST/PUT/DELETE | /api/admin/users | 用户管理 CRUD（需管理员） |
+| GET/POST/PUT/DELETE | /api/admin/orders | 订单管理 CRUD（需管理员） |
 
-统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功。
+统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功；未登录返回 `code=401`。
+
+## 交互与动画
+
+- JavaScript 效果：轮播图（自动播放 + 圆点切换）、搜索过滤、搜索历史（localStorage）、表单校验、图形验证码、验证码倒计时、滚动监听（卡片渐显 / 返回顶部）、后台分页与弹窗
+- 动画：Canvas 粒子动画、CSS transition（卡片悬停 / 轮播渐隐）、keyframes（卡片进场 / 骨架屏微光）

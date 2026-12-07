@@ -1,0 +1,193 @@
+/* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 登录 / 注册 / 个人中心 页面样式（绿色系） */
+
+.si_auth_wrap {
+  max-width: 980px;
+  margin: 40px auto 60px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
+  background: #fff;
+  border: 1px solid var(--si_border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(20, 60, 40, 0.08);
+}
+
+.si_auth_side {
+  background: linear-gradient(150deg, #00b25a 0%, #007b3f 100%);
+  color: #fff;
+  padding: 46px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.si_auth_side h2 { font-size: 26px; letter-spacing: 2px; }
+.si_auth_side p { font-size: 13px; line-height: 1.9; color: rgba(255, 255, 255, 0.86); }
+
+.si_auth_side ul { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 12px; }
+.si_auth_side li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: rgba(255, 255, 255, 0.92); }
+.si_auth_side svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.si_auth_main { padding: 42px 42px 38px; }
+
+.si_auth_main h1 { font-size: 23px; margin-bottom: 6px; }
+.si_auth_main .si_auth_sub { font-size: 13px; color: var(--si_text2); margin-bottom: 26px; }
+
+.si_field { margin-bottom: 16px; }
+
+.si_field label { display: block; font-size: 12.5px; color: var(--si_text2); margin-bottom: 6px; }
+
+.si_field_box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  background: #fff;
+  transition: 0.18s;
+}
+
+.si_field_box:focus-within { border-color: var(--si_green); box-shadow: 0 0 0 3px rgba(0, 178, 90, 0.1); }
+
+.si_field_box svg { width: 18px; height: 18px; color: #a6adb6; flex-shrink: 0; }
+
+.si_field_box input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--si_text);
+  background: transparent;
+}
+
+.si_field_box input::placeholder { color: #b3b9c2; }
+
+.si_field_tip { font-size: 11.5px; color: #c0392b; margin-top: 5px; min-height: 0; }
+
+.si_captcha_row { display: flex; gap: 10px; }
+.si_captcha_row .si_field_box { flex: 1; }
+
+#si_captcha_canvas {
+  width: 108px;
+  height: 42px;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--si_green_light);
+}
+
+.si_auth_btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: var(--si_green);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+.si_auth_btn:hover { background: var(--si_green_dark); }
+.si_auth_btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.si_auth_switch { margin-top: 18px; font-size: 13px; color: var(--si_text2); text-align: center; }
+.si_auth_switch a { color: var(--si_green); }
+
+.si_auth_switch a:hover { text-decoration: underline; }
+
+.si_auth_msg {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  display: none;
+}
+
+.si_auth_msg.si_ok { display: block; background: var(--si_green_light); color: #0f7a45; border: 1px solid #cdeedb; }
+.si_auth_msg.si_err { display: block; background: #fdf0ee; color: #c0392b; border: 1px solid #f5d2cc; }
+
+/* ================= 个人中心 ================= */
+.si_profile_main { max-width: 980px; margin: 30px auto 60px; padding: 0 18px; }
+
+.si_profile_head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid var(--si_border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  box-shadow: var(--si_shadow);
+  margin-bottom: 18px;
+}
+
+.si_avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--si_green);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.si_profile_head h1 { font-size: 20px; margin-bottom: 4px; }
+.si_profile_head p { font-size: 12.5px; color: var(--si_text2); }
+
+.si_role_tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--si_green);
+  background: var(--si_green_light);
+  vertical-align: 2px;
+}
+
+.si_profile_actions { margin-left: auto; display: flex; gap: 10px; }
+
+.si_btn_outline {
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--si_text2);
+  font-size: 13px;
+}
+
+.si_btn_outline:hover { border-color: var(--si_green); color: var(--si_green); }
+
+.si_profile_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+
+.si_order_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.si_order_table th { text-align: left; color: var(--si_text3); font-weight: 500; padding: 8px 6px; border-bottom: 1px solid #eef0f2; font-size: 12px; }
+.si_order_table td { padding: 11px 6px; border-bottom: 1px solid #f4f6f7; color: var(--si_text2); }
+.si_order_table tr:last-child td { border-bottom: none; }
+
+.si_status_tag { padding: 2px 9px; border-radius: 10px; font-size: 11.5px; background: var(--si_green_light); color: var(--si_green); white-space: nowrap; }
+.si_status_tag.si_wait { background: #fff6e6; color: #b7791f; }
+.si_status_tag.si_cancel { background: #f2f4f6; color: #8a939e; }
+
+.si_empty_tip { text-align: center; color: var(--si_text3); font-size: 13px; padding: 26px 0; }
+
+@media (max-width: 820px) {
+  .si_auth_wrap { grid-template-columns: 1fr; }
+  .si_auth_side { display: none; }
+  .si_auth_main { padding: 30px 22px; }
+  .si_profile_grid { grid-template-columns: 1fr; }
+  .si_profile_head { flex-wrap: wrap; }
+  .si_profile_actions { margin-left: 0; }
+}

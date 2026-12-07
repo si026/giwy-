@@ -510,7 +510,49 @@ button { font-family: inherit; cursor: pointer; }
   z-index: 99;
 }
 
-/* ================= 响应式 ================= */
+/* ================= 搜索历史 / 返回顶部 / 滚动显现 ================= */
+.si_history { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -4px 0 16px; font-size: 12.5px; color: var(--si_text3); }
+.si_history b { font-weight: 400; }
+.si_history button {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  border: 1px solid #d9e6df;
+  background: #fff;
+  color: var(--si_text2);
+  font-size: 12px;
+}
+.si_history button:hover { border-color: var(--si_green); color: var(--si_green); }
+.si_history .si_clear { border: none; background: none; color: var(--si_text3); text-decoration: underline; padding: 0 4px; }
+
+.si_backtop {
+  position: fixed;
+  right: 26px;
+  bottom: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d9e6df;
+  background: #fff;
+  color: var(--si_green);
+  font-size: 18px;
+  box-shadow: 0 6px 18px rgba(20, 60, 40, 0.12);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 50;
+}
+
+.si_backtop.si_show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.si_backtop:hover { background: var(--si_green); color: #fff; }
+
+.si_reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.si_reveal.si_in { opacity: 1; transform: translateY(0); }
+
 @media (max-width: 960px) {
   .si_cars_grid { grid-template-columns: repeat(2, 1fr); }
   .si_sell_wrap { grid-template-columns: 1fr; }

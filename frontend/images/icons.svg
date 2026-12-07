@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- 自定义图标库（本地 SVG Sprite，页面通过 <use> 引用） -->
+  <symbol id="si_icon_user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4.5 20c1.2-3.6 4-5.2 7.5-5.2s6.3 1.6 7.5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="si_icon_lock" viewBox="0 0 24 24">
+    <rect x="4.5" y="10" width="15" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="si_icon_phone" viewBox="0 0 24 24">
+    <rect x="6.4" y="2.6" width="11.2" height="18.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M10.4 18.4h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="si_icon_mail" viewBox="0 0 24 24">
+    <rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4.6 7.2 12 12.8l7.4-5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="si_icon_car" viewBox="0 0 24 24">
+    <path d="M3.6 15.4v-3.1l2-4.1a2 2 0 0 1 1.8-1.1h9.2a2 2 0 0 1 1.8 1.1l2 4.1v3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="7.4" cy="16.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="16.6" cy="16.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M6.4 12.3h11.2" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="si_icon_shield" viewBox="0 0 24 24">
+    <path d="M12 3.2 5 6v5.2c0 4.4 2.9 7.6 7 9.6 4.1-2 7-5.2 7-9.6V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="m8.8 11.8 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="si_icon_check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="m8.2 12.2 2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="si_icon_chart" viewBox="0 0 24 24">
+    <path d="M4 20V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M8 16.6v-4.2M12.6 16.6V8.4M17.2 16.6v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="si_icon_order" viewBox="0 0 24 24">
+    <rect x="5" y="3.4" width="14" height="17.2" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8.4 8h7.2M8.4 12h7.2M8.4 16h4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>

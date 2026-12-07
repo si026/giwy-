@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：后台 - 订单管理（增删改查 + 搜索 + 分页） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>订单管理 · 瓜子二手车后台</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="si_admin_layout">
+    <aside class="si_admin_side">
+      <div class="si_admin_logo"><span>瓜子</span>后台管理</div>
+      <a href="./admin.html"><svg><use href="images/icons.svg#si_icon_chart"></use></svg>数据看板</a>
+      <a href="./admin-cars.html"><svg><use href="images/icons.svg#si_icon_car"></use></svg>车源管理</a>
+      <a href="./admin-users.html"><svg><use href="images/icons.svg#si_icon_user"></use></svg>用户管理</a>
+      <a class="si_on" href="./admin-orders.html"><svg><use href="images/icons.svg#si_icon_order"></use></svg>订单管理</a>
+      <a href="./index.html"><svg><use href="images/icons.svg#si_icon_shield"></use></svg>返回前台</a>
+      <div class="si_admin_side_bottom">
+        <b id="si_admin_user">管理员</b>
+        <button id="si_admin_logout" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="si_admin_body">
+      <h1 class="si_admin_title">订单管理</h1>
+      <p class="si_admin_sub">查看与维护用户购车订单，支持按状态、联系方式搜索</p>
+
+      <div class="si_toolbar">
+        <input id="si_search" type="text" placeholder="搜索状态 / 联系方式" />
+        <button class="si_primary" id="si_search_btn" type="button">搜索</button>
+        <button class="si_ghost" id="si_add_btn" type="button" style="margin-left:auto;">+ 新增订单</button>
+      </div>
+
+      <div class="si_table_card">
+        <table class="si_table">
+          <thead>
+            <tr><th>ID</th><th>车源</th><th>用户</th><th>成交价（万）</th><th>状态</th><th>联系方式</th><th>下单时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="si_tbody"><tr><td colspan="8">加载中…</td></tr></tbody>
+        </table>
+        <div class="si_pager" id="si_pager"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="si_modal" id="si_modal">
+    <div class="si_modal_box">
+      <h3 id="si_modal_title">新增订单</h3>
+      <div class="si_modal_grid">
+        <div class="si_modal_field si_full"><label>车源</label><select id="si_f_car"></select></div>
+        <div class="si_modal_field si_full"><label>用户</label><select id="si_f_user"></select></div>
+        <div class="si_modal_field"><label>成交价（万元）</label><input id="si_f_price" type="number" step="0.01" min="0" /></div>
+        <div class="si_modal_field"><label>状态</label><select id="si_f_status"><option>待支付</option><option>已支付</option><option>已完成</option><option>已取消</option></select></div>
+        <div class="si_modal_field si_full"><label>联系方式</label><input id="si_f_contact" type="text" maxlength="30" /></div>
+      </div>
+      <div class="si_modal_btns">
+        <button class="si_cancel" id="si_cancel_btn" type="button">取消</button>
+        <button class="si_ok" id="si_save_btn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/admin-orders.js"></script>
+</body>
+</html>

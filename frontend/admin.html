@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：后台仪表盘（ECharts 图表由统计接口真实数据驱动） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据看板 · 瓜子二手车后台</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="si_admin_layout">
+    <aside class="si_admin_side">
+      <div class="si_admin_logo"><span>瓜子</span>后台管理</div>
+      <a class="si_on" href="./admin.html"><svg><use href="images/icons.svg#si_icon_chart"></use></svg>数据看板</a>
+      <a href="./admin-cars.html"><svg><use href="images/icons.svg#si_icon_car"></use></svg>车源管理</a>
+      <a href="./admin-users.html"><svg><use href="images/icons.svg#si_icon_user"></use></svg>用户管理</a>
+      <a href="./admin-orders.html"><svg><use href="images/icons.svg#si_icon_order"></use></svg>订单管理</a>
+      <a href="./index.html"><svg><use href="images/icons.svg#si_icon_shield"></use></svg>返回前台</a>
+      <div class="si_admin_side_bottom">
+        <b id="si_admin_user">管理员</b>
+        <button id="si_admin_logout" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="si_admin_body">
+      <h1 class="si_admin_title">数据看板</h1>
+      <p class="si_admin_sub">所有图表数据来自 /api/admin/stats 统计接口，非写死数据</p>
+
+      <section class="si_stat_grid">
+        <div class="si_stat_card"><span>在售车源</span><b id="si_stat_cars">-<small>台</small></b></div>
+        <div class="si_stat_card"><span>注册用户</span><b id="si_stat_users">-<small>人</small></b></div>
+        <div class="si_stat_card"><span>订单总数</span><b id="si_stat_orders">-<small>单</small></b></div>
+        <div class="si_stat_card"><span>成交金额</span><b id="si_stat_amount">-<small>万</small></b></div>
+      </section>
+
+      <section class="si_chart_grid">
+        <div class="si_chart_card">
+          <h3>各品牌车源数量</h3>
+          <div class="si_chart_box" id="si_chart_brand"></div>
+        </div>
+        <div class="si_chart_card">
+          <h3>近 7 天订单趋势</h3>
+          <div class="si_chart_box" id="si_chart_trend"></div>
+        </div>
+      </section>
+
+      <section class="si_chart_card" style="margin-top: 14px;">
+        <h3>订单状态分布</h3>
+        <div class="si_chart_box" id="si_chart_status" style="height: 280px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/vendor/echarts.min.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

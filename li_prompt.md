@@ -2,6 +2,12 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-07 | 要按指导书完整补齐（新增 si_user/si_order 表与 8 用户/10 订单测试数据，后端 scrypt 密码加密 + JWT 登录鉴权、车源/用户/订单三实体 CRUD、搜索、分页、统计接口，前端登录/注册/个人中心 + ECharts 仪表盘 + 后台管理页、本地 SVG 图标、轮播/本地存储/滚动监听效果） | DeepSeek-V4.1-Flash |
+| 2026-12-07 | 符合项目要求么（对照三级项目指导书逐项自查：缺登录注册/个人中心、后台管理、图标资源、文档整理，给出补齐方案） | DeepSeek-V4.1-Flash |
+| 2026-12-07 | 上传到github（配置 GitHub 远程仓库并推送；仓库地址取自截图，修正仓库名为 si026/giwy-，处理本机 SSL 证书校验问题） | DeepSeek-V4.1-Flash |
+| 2026-12-07 | 不要测试数据库页面…（删除 database 页面及入口，新增独立导航页，全站统一绿色主题） | DeepSeek-V4.1-Flash |
+| 2026-12-07 | 照这页的形式做 / 首页一模一样（按瓜子二手车官网截图重做首页布局与配色） | DeepSeek-V4.1-Flash |
+| 2026-12-07 | 打开网页（启动 1026 服务并在浏览器查看车源列表页面） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 不要测试数据库页面，首页的高价卖车、买车等组件，点击就要跳转不同页面 都是同色系绿色（删除 database.html 及入口，新增 sell.html / direct.html / faq.html / about.html 独立页面，全站统一绿色系样式 css/subpage.css） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 照这页的形式做 / 首页一模一样（参照瓜子二手车官网首页截图重做 frontend/index.html：顶部搜索栏与导航、绿色标语首屏、我要买车/我要卖车双卡片、品牌/价格/能源筛选联动 /api/cars、卖车表单校验、页脚保留姓名学号与页面入口） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 不用mysql用supbase（数据库改为 Supabase：后端改用 @supabase/supabase-js，接口 /api/cars 等保持不变，database.html 改为 Supabase 连接测试，文档同步更新） | DeepSeek-V4.1-Flash |

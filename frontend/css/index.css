@@ -564,6 +564,73 @@ a { text-decoration: none; color: inherit; }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
+/* ================= 热门轮播 ================= */
+.si_hot_wrap { max-width: 1200px; margin: 34px auto 0; padding: 0 18px; }
+
+.si_carousel {
+  position: relative;
+  height: 132px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 120, 70, 0.16);
+}
+
+.si_slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 36px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  background: linear-gradient(100deg, #00934f 0%, #00c16b 100%);
+}
+
+.si_slide:nth-child(2) { background: linear-gradient(100deg, #0b8d63 0%, #13b078 100%); }
+.si_slide:nth-child(3) { background: linear-gradient(100deg, #006c40 0%, #0a9a5c 100%); }
+.si_slide.si_slide_on { opacity: 1; z-index: 2; }
+
+.si_slide h3 { font-size: 20px; letter-spacing: 1px; margin-bottom: 7px; }
+.si_slide p { font-size: 12.5px; color: rgba(255, 255, 255, 0.88); }
+
+.si_slide_btn {
+  flex-shrink: 0;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 13px;
+  transition: 0.18s;
+}
+
+.si_slide_btn:hover { background: #fff; color: var(--si_green_dark); }
+
+.si_slide_dots {
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 3;
+}
+
+.si_slide_dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: 0.2s;
+}
+
+.si_slide_dots button.si_on { width: 20px; background: #fff; }
+
 /* ================= 响应式 ================= */
 @media (max-width: 1080px) {
   .si_hero_text { left: 24px; }

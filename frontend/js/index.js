@@ -99,6 +99,32 @@
     location.href = './cars.html';
   });
 
+  /* ---------- 热门轮播（自动播放 + 圆点切换） ---------- */
+  const si_carousel = document.getElementById('si_carousel');
+  if (si_carousel) {
+    const si_slides = Array.from(si_carousel.querySelectorAll('.si_slide'));
+    const si_dotsBox = document.getElementById('si_slide_dots');
+    let si_index = 0;
+
+    const si_dots = si_slides.map((si_slide, si_i) => {
+      const si_dot = document.createElement('button');
+      si_dot.type = 'button';
+      si_dot.setAttribute('aria-label', '切换到第 ' + (si_i + 1) + ' 张');
+      si_dot.addEventListener('click', () => si_go(si_i));
+      si_dotsBox.appendChild(si_dot);
+      return si_dot;
+    });
+
+    function si_go(si_next) {
+      si_index = (si_next + si_slides.length) % si_slides.length;
+      si_slides.forEach((si_slide, si_i) => si_slide.classList.toggle('si_slide_on', si_i === si_index));
+      si_dots.forEach((si_dot, si_i) => si_dot.classList.toggle('si_on', si_i === si_index));
+    }
+
+    si_go(0);
+    setInterval(() => si_go(si_index + 1), 4000);
+  }
+
   /* ---------- 卖车表单 ---------- */
   const si_phone = document.getElementById('si_sell_phone');
   const si_code = document.getElementById('si_sell_code');

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：登录（图形验证码 + 表单校验 + token 保持） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-page="login">
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+        <a class="si_active" href="./login.html">登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_auth_wrap">
+    <aside class="si_auth_side">
+      <h2>欢迎回来</h2>
+      <p>登录后可收藏心仪车源、管理购车订单，管理员还能进入后台管理车源、用户与订单。</p>
+      <ul>
+        <li><svg><use href="images/icons.svg#si_icon_car"></use></svg>12 台严选车源实时更新</li>
+        <li><svg><use href="images/icons.svg#si_icon_shield"></use></svg>一车一况，检测透明</li>
+        <li><svg><use href="images/icons.svg#si_icon_check"></use></svg>全程代办过户，最快一天成交</li>
+      </ul>
+    </aside>
+
+    <section class="si_auth_main">
+      <h1>账号登录</h1>
+      <p class="si_auth_sub">测试账号：admin / 123456（管理员）；zhangsan / 123456（普通用户）</p>
+
+      <form id="si_login_form" novalidate>
+        <div class="si_field">
+          <label for="si_username">用户名</label>
+          <div class="si_field_box">
+            <svg><use href="images/icons.svg#si_icon_user"></use></svg>
+            <input id="si_username" type="text" maxlength="16" placeholder="请输入用户名" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="si_field">
+          <label for="si_password">密码</label>
+          <div class="si_field_box">
+            <svg><use href="images/icons.svg#si_icon_lock"></use></svg>
+            <input id="si_password" type="password" maxlength="20" placeholder="请输入密码" autocomplete="current-password" />
+          </div>
+        </div>
+
+        <div class="si_field">
+          <label for="si_captcha_input">图形验证码</label>
+          <div class="si_captcha_row">
+            <div class="si_field_box">
+              <svg><use href="images/icons.svg#si_icon_shield"></use></svg>
+              <input id="si_captcha_input" type="text" maxlength="4" placeholder="输入右侧字符" />
+            </div>
+            <canvas id="si_captcha_canvas" title="点击刷新验证码"></canvas>
+          </div>
+        </div>
+
+        <button class="si_auth_btn" id="si_login_btn" type="submit">登 录</button>
+        <div class="si_auth_msg" id="si_auth_msg"></div>
+
+        <p class="si_auth_switch">还没有账号？<a href="./register.html">立即注册</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

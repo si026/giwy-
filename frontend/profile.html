@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：个人中心（我的资料 / 我的订单 / 修改密码） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人中心 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-page="profile">
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+        <a class="si_active" href="./profile.html">我的</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_profile_main">
+    <section class="si_profile_head">
+      <div class="si_avatar" id="si_avatar">我</div>
+      <div>
+        <h1><span id="si_profile_name">加载中…</span><span class="si_role_tag" id="si_role_tag">用户</span></h1>
+        <p id="si_profile_username">-</p>
+      </div>
+      <div class="si_profile_actions">
+        <a class="si_btn_outline" id="si_admin_entry" href="./admin.html" hidden>进入后台</a>
+        <button class="si_btn_outline" id="si_logout" type="button">退出登录</button>
+      </div>
+    </section>
+
+    <div class="si_auth_msg" id="si_auth_msg"></div>
+
+    <div class="si_profile_grid">
+      <section class="si_block">
+        <h2>我的订单</h2>
+        <div id="si_my_orders"><p class="si_empty_tip">正在加载订单…</p></div>
+      </section>
+
+      <div>
+        <section class="si_block">
+          <h2>修改资料</h2>
+          <form id="si_profile_form">
+            <div class="si_form_row">
+              <label for="si_edit_nickname">昵称</label>
+              <input class="si_input" id="si_edit_nickname" type="text" maxlength="20" />
+            </div>
+            <div class="si_form_row">
+              <label for="si_edit_phone">手机号</label>
+              <input class="si_input" id="si_edit_phone" type="tel" maxlength="11" placeholder="11 位手机号" />
+            </div>
+            <div class="si_form_row">
+              <label for="si_edit_email">邮箱</label>
+              <input class="si_input" id="si_edit_email" type="text" maxlength="40" placeholder="name@example.com" />
+            </div>
+            <button class="si_btn_green" type="submit">保存资料</button>
+          </form>
+        </section>
+
+        <section class="si_block">
+          <h2>修改密码</h2>
+          <form id="si_password_form">
+            <div class="si_form_row">
+              <label for="si_old_password">原密码</label>
+              <input class="si_input" id="si_old_password" type="password" maxlength="20" placeholder="请输入原密码" />
+            </div>
+            <div class="si_form_row">
+              <label for="si_new_password">新密码</label>
+              <input class="si_input" id="si_new_password" type="password" maxlength="20" placeholder="6-20 位新密码" />
+            </div>
+            <button class="si_btn_green" type="submit">修改密码</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

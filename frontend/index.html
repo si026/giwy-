@@ -34,7 +34,7 @@
         <a href="#about">小程序</a>
         <a href="#about">下载APP</a>
         <a href="./sell.html">我要卖车</a>
-        <a class="si_login" href="./sell.html">登录</a>
+        <a class="si_login" href="./login.html">登录</a>
       </nav>
     </div>
 
@@ -183,6 +183,34 @@
     </section>
   </main>
 
+  <!-- 热门推荐轮播（自动播放 + 圆点切换） -->
+  <section class="si_hot_wrap">
+    <div class="si_carousel" id="si_carousel">
+      <div class="si_slide si_slide_on">
+        <div>
+          <h3>个人卖家直卖 · 没有中间商赚差价</h3>
+          <p>12 台严选车源在线，支持品牌、价格、能源多维筛选</p>
+        </div>
+        <a class="si_slide_btn" href="./direct.html">进入直卖场</a>
+      </div>
+      <div class="si_slide">
+        <div>
+          <h3>卖车多卖 10% · 最快一天成交</h3>
+          <p>259 项专业检测，全程代办过户，0 服务费卖车</p>
+        </div>
+        <a class="si_slide_btn" href="./sell.html">立即预约卖车</a>
+      </div>
+      <div class="si_slide">
+        <div>
+          <h3>一车一况 · 检测报告透明可查</h3>
+          <p>每台车源均支持第三方复检，购车更放心</p>
+        </div>
+        <a class="si_slide_btn" href="./cars.html">查看全部车源</a>
+      </div>
+      <div class="si_slide_dots" id="si_slide_dots"></div>
+    </div>
+  </section>
+
   <!-- 页脚：课程项目信息与页面入口 -->
   <footer class="si_footer" id="about">
     <div class="si_footer_inner">
@@ -196,7 +224,10 @@
         <a href="./sell.html">高价卖车</a>
         <a href="./direct.html">直卖场</a>
         <a href="./faq.html">常见问题</a>
-        <a href="./about.html">关于我们</a>
+        <a href="./login.html">登录</a>
+        <a href="./register.html">注册</a>
+        <a href="./profile.html">个人中心</a>
+        <a href="./admin.html">后台管理</a>
       </div>
     </div>
     <p class="si_footer_copy">本页面为课程练习作品，页面形式模仿瓜子二手车官网，数据来自项目自建 Supabase 数据库</p>

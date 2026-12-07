@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：后台 - 车源管理（增删改查 + 搜索 + 分页） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>车源管理 · 瓜子二手车后台</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="si_admin_layout">
+    <aside class="si_admin_side">
+      <div class="si_admin_logo"><span>瓜子</span>后台管理</div>
+      <a href="./admin.html"><svg><use href="images/icons.svg#si_icon_chart"></use></svg>数据看板</a>
+      <a class="si_on" href="./admin-cars.html"><svg><use href="images/icons.svg#si_icon_car"></use></svg>车源管理</a>
+      <a href="./admin-users.html"><svg><use href="images/icons.svg#si_icon_user"></use></svg>用户管理</a>
+      <a href="./admin-orders.html"><svg><use href="images/icons.svg#si_icon_order"></use></svg>订单管理</a>
+      <a href="./index.html"><svg><use href="images/icons.svg#si_icon_shield"></use></svg>返回前台</a>
+      <div class="si_admin_side_bottom">
+        <b id="si_admin_user">管理员</b>
+        <button id="si_admin_logout" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="si_admin_body">
+      <h1 class="si_admin_title">车源管理</h1>
+      <p class="si_admin_sub">管理前台展示的全部车源，支持搜索与分页</p>
+
+      <div class="si_toolbar">
+        <input id="si_search" type="text" placeholder="搜索标题 / 品牌 / 城市" />
+        <button class="si_primary" id="si_search_btn" type="button">搜索</button>
+        <button class="si_ghost" id="si_add_btn" type="button" style="margin-left:auto;">+ 新增车源</button>
+      </div>
+
+      <div class="si_table_card">
+        <table class="si_table">
+          <thead>
+            <tr><th>ID</th><th>标题</th><th>品牌</th><th>年份</th><th>价格（万）</th><th>里程</th><th>城市</th><th>操作</th></tr>
+          </thead>
+          <tbody id="si_tbody"><tr><td colspan="8">加载中…</td></tr></tbody>
+        </table>
+        <div class="si_pager" id="si_pager"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="si_modal" id="si_modal">
+    <div class="si_modal_box">
+      <h3 id="si_modal_title">新增车源</h3>
+      <div class="si_modal_grid">
+        <div class="si_modal_field si_full"><label>标题</label><input id="si_f_title" type="text" placeholder="如：大众 朗逸 2021款 280TSI" /></div>
+        <div class="si_modal_field"><label>品牌</label><input id="si_f_brand" type="text" /></div>
+        <div class="si_modal_field"><label>车型</label><input id="si_f_model" type="text" /></div>
+        <div class="si_modal_field"><label>上牌年份</label><input id="si_f_year" type="number" min="2000" max="2026" /></div>
+        <div class="si_modal_field"><label>价格（万元）</label><input id="si_f_price" type="number" step="0.01" min="0" /></div>
+        <div class="si_modal_field"><label>里程（万公里）</label><input id="si_f_mileage" type="number" step="0.01" min="0" /></div>
+        <div class="si_modal_field"><label>城市</label><input id="si_f_city" type="text" /></div>
+        <div class="si_modal_field"><label>变速箱</label><select id="si_f_transmission"><option>自动</option><option>手动</option></select></div>
+        <div class="si_modal_field"><label>能源类型</label><select id="si_f_fuel"><option>汽油</option><option>纯电动</option><option>插电混动</option></select></div>
+        <div class="si_modal_field si_full"><label>车况描述</label><textarea id="si_f_desc"></textarea></div>
+      </div>
+      <div class="si_modal_btns">
+        <button class="si_cancel" id="si_cancel_btn" type="button">取消</button>
+        <button class="si_ok" id="si_save_btn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/admin-cars.js"></script>
+</body>
+</html>
