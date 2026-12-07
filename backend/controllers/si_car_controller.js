@@ -9,7 +9,17 @@ async function si_listCars(si_req, si_res) {
     const si_brand = (si_req.query.si_brand || '').trim();
     const si_keyword = (si_req.query.si_keyword || '').trim();
     const si_sort = (si_req.query.si_sort || '').trim();
-    const si_data = await si_getCarList({ si_brand, si_keyword, si_sort });
+    const si_fuel = (si_req.query.si_fuel || '').trim();
+    const si_price_min = (si_req.query.si_price_min || '').trim();
+    const si_price_max = (si_req.query.si_price_max || '').trim();
+    const si_data = await si_getCarList({
+      si_brand,
+      si_keyword,
+      si_sort,
+      si_fuel,
+      si_price_min,
+      si_price_max,
+    });
     si_res.json({ code: 0, msg: '查询成功', data: { list: si_data, total: si_data.length } });
   } catch (si_err) {
     console.error('[车源列表]', si_err.message);

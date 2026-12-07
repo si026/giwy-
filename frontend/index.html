@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
-<!-- 页面：项目首页（瓜子二手车 · Canvas 背景动画 + 页面导航） -->
+<!-- 页面：首页（模仿瓜子二手车官网首页：搜索、买车/卖车双卡片、Canvas 轻动画） -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -9,47 +9,198 @@
   <link rel="stylesheet" href="css/index.css" />
 </head>
 <body>
-  <!-- Canvas 粒子背景动画 -->
-  <canvas id="si_canvas" class="si_canvas"></canvas>
+  <!-- 顶部工具条 -->
+  <header class="si_topbar">
+    <div class="si_topbar_inner">
+      <a class="si_logo" href="./index.html">
+        <span class="si_logo_mark">瓜子</span>
+        <span class="si_logo_text">二手车</span>
+      </a>
+      <span class="si_city">盘锦 <i class="si_caret"></i></span>
 
-  <header class="si_header">
-    <span class="si_badge">高级网页设计 I · 三级项目 · 瓜子二手车（模仿）</span>
+      <div class="si_search">
+        <input id="si_search_input" type="text" placeholder="请输入品牌或车型" />
+        <button id="si_search_btn" class="si_search_btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M16.5 16.5L21 21"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="si_top_links">
+        <a href="#about">添加到桌面</a>
+        <a href="#about">Global</a>
+        <a href="#about">小程序</a>
+        <a href="#about">下载APP</a>
+        <a href="#sell">我要卖车</a>
+        <a class="si_login" href="#sell">登录</a>
+      </nav>
+    </div>
+
+    <!-- 主导航 -->
+    <nav class="si_nav">
+      <div class="si_nav_inner">
+        <a class="si_active" href="./index.html">首页</a>
+        <a href="#sell">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./cars.html?si_sort=si_new">直卖场</a>
+        <a href="#about">常见问题</a>
+        <a href="#about">关于我们</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="si_main">
-    <section class="si_profile">
-      <h1 class="si_name">司雅博</h1>
-      <p class="si_student">学号：24001011026</p>
-      <p class="si_project">项目名称：瓜子二手车交易平台</p>
-      <p class="si_category">项目类别：自选 · 模仿类（模仿瓜子二手车官网）</p>
-      <p class="si_stack">原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1026</p>
+  <!-- 首屏 -->
+  <section class="si_hero">
+    <canvas id="si_canvas" class="si_hero_canvas"></canvas>
+    <div class="si_hero_inner">
+      <div class="si_hero_text">
+        <p class="si_hero_line1">个人卖个人</p>
+        <h1 class="si_hero_line2">车主多卖钱</h1>
+        <h1 class="si_hero_line3">买家少花钱</h1>
+      </div>
+
+      <!-- 吉祥物（本地 SVG 绘制） -->
+      <div class="si_mascot" aria-hidden="true">
+        <svg viewBox="0 0 360 420" width="100%" height="100%">
+          <!-- 身体 -->
+          <path d="M150 300c-30 8-46 34-50 78h150c-4-44-20-70-50-78z" fill="#00b25a"/>
+          <path d="M176 292h30v20h-30z" fill="#f4c9a8"/>
+          <!-- 腿 -->
+          <rect x="138" y="374" width="26" height="34" rx="8" fill="#0a8f49"/>
+          <rect x="196" y="374" width="26" height="34" rx="8" fill="#0a8f49"/>
+          <!-- 手臂与手机 -->
+          <path d="M214 310c26 4 42 18 48 40" stroke="#00b25a" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <rect x="236" y="196" width="94" height="168" rx="14" fill="#233042"/>
+          <rect x="244" y="204" width="78" height="152" rx="8" fill="#f7f9fb"/>
+          <rect x="262" y="236" width="42" height="42" rx="8" fill="#00b25a"/>
+          <text x="283" y="264" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">瓜子</text>
+          <text x="283" y="300" font-size="11" fill="#7c8794" text-anchor="middle">二手车</text>
+          <!-- 头 -->
+          <circle cx="170" cy="240" r="52" fill="#f7d3b4"/>
+          <path d="M118 232c2-34 24-54 52-54s50 20 52 54c-10-16-28-24-52-24s-42 8-52 24z" fill="#e3392f"/>
+          <rect x="150" y="160" width="42" height="26" rx="9" fill="#00b25a"/>
+          <text x="171" y="179" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">瓜子</text>
+          <!-- 五官 -->
+          <circle cx="152" cy="240" r="5.5" fill="#20303f"/>
+          <circle cx="190" cy="240" r="5.5" fill="#20303f"/>
+          <path d="M158 262c7 6 18 6 25 0" stroke="#20303f" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <!-- 腿脚 -->
+          <ellipse cx="151" cy="410" rx="20" ry="8" fill="#0a8f49"/>
+          <ellipse cx="209" cy="410" rx="20" ry="8" fill="#0a8f49"/>
+        </svg>
+      </div>
+
+      <p class="si_watermark">买卖二手车上瓜子<br /><small>guazi.com</small></p>
+    </div>
+  </section>
+
+  <!-- 买车 / 卖车 双卡片 -->
+  <main class="si_panels">
+    <section class="si_panel si_buy">
+      <h2>我要买车</h2>
+
+      <div class="si_row">
+        <span class="si_row_label">热门品牌</span>
+        <div class="si_brands" id="si_brands">
+          <button class="si_brand" data-brand="大众"><span class="si_brand_icon">VW</span>大众</button>
+          <button class="si_brand" data-brand="丰田"><span class="si_brand_icon">田</span>丰田</button>
+          <button class="si_brand" data-brand="本田"><span class="si_brand_icon">H</span>本田</button>
+          <button class="si_brand" data-brand="比亚迪"><span class="si_brand_icon">BYD</span>比亚迪</button>
+          <button class="si_brand" data-brand="特斯拉"><span class="si_brand_icon">T</span>特斯拉</button>
+          <button class="si_brand" data-brand="宝马"><span class="si_brand_icon">BMW</span>宝马</button>
+          <button class="si_brand" data-brand="奥迪"><span class="si_brand_icon">A</span>奥迪</button>
+          <button class="si_brand" data-brand="五菱"><span class="si_brand_icon">W</span>五菱汽车</button>
+        </div>
+      </div>
+
+      <div class="si_row">
+        <span class="si_row_label">价格</span>
+        <div class="si_chips" id="si_price_chips">
+          <button class="si_chip si_on" data-max="" data-min="">不限</button>
+          <button class="si_chip" data-max="5">5万以下</button>
+          <button class="si_chip" data-min="8" data-max="12">10万左右</button>
+          <button class="si_chip" data-min="12" data-max="17">15万左右</button>
+          <button class="si_chip" data-min="17" data-max="22">20万左右</button>
+          <button class="si_chip" data-min="22" data-max="32">30万左右</button>
+        </div>
+      </div>
+
+      <div class="si_row">
+        <span class="si_row_label">级别</span>
+        <div class="si_chips si_levels">
+          <button class="si_chip si_on">不限</button>
+          <span class="si_level"><i class="si_car_icon"></i>三厢车</span>
+          <span class="si_level"><i class="si_car_icon"></i>两厢车</span>
+          <span class="si_level"><i class="si_car_icon"></i>SUV</span>
+          <span class="si_level"><i class="si_car_icon"></i>MPV</span>
+          <span class="si_level"><i class="si_car_icon"></i>旅行车</span>
+        </div>
+      </div>
+
+      <div class="si_row">
+        <span class="si_row_label">能源类型</span>
+        <div class="si_chips" id="si_fuel_chips">
+          <button class="si_chip si_on" data-fuel="">不限</button>
+          <button class="si_chip" data-fuel="纯电动">纯电动</button>
+          <button class="si_chip" data-fuel="汽油">汽油</button>
+          <button class="si_chip" data-fuel="插电混动">插电混动</button>
+          <button class="si_chip" data-fuel="增程式">增程式</button>
+          <button class="si_chip" data-fuel="油电混合">油电混合</button>
+        </div>
+      </div>
+
+      <button class="si_buy_submit" id="si_buy_submit">查看车源</button>
     </section>
 
-    <nav class="si_nav">
-      <a class="si_nav_card" href="./cars.html">
-        <span class="si_nav_index">01</span>
-        <b>车源列表</b>
-        <span class="si_nav_desc">品牌筛选 · 关键词搜索 · 价格排序 · 车源详情</span>
-      </a>
-      <a class="si_nav_card" href="./database.html">
-        <span class="si_nav_index">02</span>
-        <b>数据库连接测试</b>
-        <span class="si_nav_desc">验证 Supabase 数据库连接状态与车源数据</span>
-      </a>
-      <a class="si_nav_card" href="./car-detail.html?si_id=1">
-        <span class="si_nav_index">03</span>
-        <b>车源详情示例</b>
-        <span class="si_nav_desc">单车源完整信息展示（从列表点击也可进入）</span>
-      </a>
-    </nav>
+    <section class="si_panel si_sell" id="sell">
+      <h2>我要卖车</h2>
+      <p class="si_sell_slogan">卖车上瓜子，卖给个人价更高，<b>多卖10%</b></p>
 
-    <section class="si_tips">
-      <p>后端接口统一前缀 <code>/api</code>，端口 <code>1026</code>，由 Express 托管本页面。</p>
-      <p>测试接口：<code>/api/health</code> · <code>/api/cars</code> · <code>/api/cars/brands</code></p>
+      <input class="si_input" id="si_sell_phone" type="tel" maxlength="11" placeholder="请输入手机号" />
+      <div class="si_code_row">
+        <input class="si_input" id="si_sell_code" type="text" maxlength="6" placeholder="请输入验证码" />
+        <button class="si_code_btn" id="si_code_btn">获取验证码</button>
+      </div>
+
+      <div class="si_sell_btns">
+        <button class="si_btn_light" id="si_eval_btn">爱车估值</button>
+        <button class="si_btn_dark" id="si_sell_btn">快速卖车</button>
+      </div>
+
+      <label class="si_agree">
+        <input type="checkbox" id="si_agree" />
+        <span>已阅读并同意《用户服务协议》《隐私政策》，授权瓜子二手车为您提供报价服务</span>
+      </label>
+
+      <ul class="si_sell_points">
+        <li><i></i>个人买家出价更高</li>
+        <li><i></i>全程代办过户</li>
+        <li><i></i>0服务费卖车</li>
+        <li><i></i>最快一天成交</li>
+      </ul>
     </section>
   </main>
 
-  <footer class="si_footer">司雅博 · 24001011026 · 瓜子二手车（模仿）课程综合网页开发项目</footer>
+  <!-- 页脚：课程项目信息与页面入口 -->
+  <footer class="si_footer" id="about">
+    <div class="si_footer_inner">
+      <div>
+        <p class="si_footer_title">瓜子二手车（模仿）· 课程综合网页开发项目</p>
+        <p>姓名：司雅博　学号：24001011026　项目类别：自选 · 模仿类</p>
+        <p>技术栈：原生 HTML / CSS / JavaScript + Node.js / Express + Supabase（PostgreSQL）</p>
+      </div>
+      <div class="si_footer_links">
+        <a href="./cars.html">车源列表</a>
+        <a href="./car-detail.html?si_id=1">车源详情示例</a>
+        <a href="./database.html">数据库连接测试</a>
+      </div>
+    </div>
+    <p class="si_footer_copy">本页面为课程练习作品，页面形式模仿瓜子二手车官网，数据来自项目自建 Supabase 数据库</p>
+  </footer>
+
+  <div class="si_toast" id="si_toast" hidden></div>
 
   <script src="js/index.js"></script>
 </body>

@@ -20,7 +20,7 @@ readme.md                 项目说明（本文件）
 li_prompt.md              提示词记录（只追加）
 start.bat                 一键启动后端服务
 frontend/                 前端页面
-  index.html              首页（项目信息 + 页面导航 + Canvas 动画）
+  index.html              首页（模仿瓜子二手车官网：搜索、我要买车/我要卖车双卡片、Canvas 动画）
   cars.html               车源列表（品牌筛选 / 搜索 / 排序）
   car-detail.html         车源详情（detail 页，不列入首页导航）
   database.html           数据库连接测试

@@ -12,11 +12,14 @@ function si_safeKeyword(si_text) {
   return String(si_text).replace(/[,()%]/g, '').trim();
 }
 
-// 查询车源列表：品牌筛选、关键词搜索、排序
-async function si_getCarList({ si_brand, si_keyword, si_sort } = {}) {
+// 查询车源列表：品牌、能源、价格区间、关键词、排序
+async function si_getCarList({ si_brand, si_keyword, si_sort, si_fuel, si_price_min, si_price_max } = {}) {
   let si_query = si_supabase.from('si_car').select(SI_LIST_FIELDS);
 
   if (si_brand) si_query = si_query.eq('si_brand', si_brand);
+  if (si_fuel) si_query = si_query.eq('si_fuel', si_fuel);
+  if (Number(si_price_min) > 0) si_query = si_query.gte('si_price', Number(si_price_min));
+  if (Number(si_price_max) > 0) si_query = si_query.lte('si_price', Number(si_price_max));
 
   const si_kw = si_safeKeyword(si_keyword || '');
   if (si_kw) {

@@ -1,113 +1,155 @@
 /* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
-// 首页 Canvas 粒子网络背景动画
+// 首页交互：Canvas 轻动画、搜索、买车条件跳转、卖车表单提示
 
-(function si_initCanvas() {
+(function si_initHome() {
+  /* ---------- Canvas 轻动画（云絮光点） ---------- */
   const si_canvas = document.getElementById('si_canvas');
-  if (!si_canvas) return;
-  const si_ctx = si_canvas.getContext('2d');
+  if (si_canvas) {
+    const si_ctx = si_canvas.getContext('2d');
+    let si_w = 0, si_h = 0, si_dots = [];
 
-  let si_width = 0;
-  let si_height = 0;
-  let si_particles = [];
-  const si_mouse = { si_x: -9999, si_y: -9999 };
-
-  // 粒子数量随屏幕宽度自适应
-  function si_particleCount() {
-    return Math.min(110, Math.floor(window.innerWidth / 13));
-  }
-
-  function si_resize() {
-    const si_dpr = window.devicePixelRatio || 1;
-    si_width = window.innerWidth;
-    si_height = window.innerHeight;
-    si_canvas.width = si_width * si_dpr;
-    si_canvas.height = si_height * si_dpr;
-    si_canvas.style.width = si_width + 'px';
-    si_canvas.style.height = si_height + 'px';
-    si_ctx.setTransform(si_dpr, 0, 0, si_dpr, 0, 0);
-    si_createParticles();
-  }
-
-  function si_createParticles() {
-    const si_total = si_particleCount();
-    si_particles = Array.from({ length: si_total }, () => ({
-      si_x: Math.random() * si_width,
-      si_y: Math.random() * si_height,
-      si_vx: (Math.random() - 0.5) * 0.45,
-      si_vy: (Math.random() - 0.5) * 0.45,
-      si_r: Math.random() * 1.8 + 0.8,
-    }));
-  }
-
-  function si_draw() {
-    si_ctx.clearRect(0, 0, si_width, si_height);
-
-    // 背景渐变
-    const si_grad = si_ctx.createLinearGradient(0, 0, si_width, si_height);
-    si_grad.addColorStop(0, '#0b1220');
-    si_grad.addColorStop(0.5, '#0d1830');
-    si_grad.addColorStop(1, '#0a1020');
-    si_ctx.fillStyle = si_grad;
-    si_ctx.fillRect(0, 0, si_width, si_height);
-
-    // 粒子与连线
-    for (let si_i = 0; si_i < si_particles.length; si_i++) {
-      const si_p = si_particles[si_i];
-      si_p.si_x += si_p.si_vx;
-      si_p.si_y += si_p.si_vy;
-
-      // 边界回弹
-      if (si_p.si_x < 0 || si_p.si_x > si_width) si_p.si_vx *= -1;
-      if (si_p.si_y < 0 || si_p.si_y > si_height) si_p.si_vy *= -1;
-
-      si_ctx.beginPath();
-      si_ctx.arc(si_p.si_x, si_p.si_y, si_p.si_r, 0, Math.PI * 2);
-      si_ctx.fillStyle = 'rgba(130, 175, 255, 0.85)';
-      si_ctx.fill();
-
-      // 粒子之间连线
-      for (let si_j = si_i + 1; si_j < si_particles.length; si_j++) {
-        const si_q = si_particles[si_j];
-        const si_dx = si_p.si_x - si_q.si_x;
-        const si_dy = si_p.si_y - si_q.si_y;
-        const si_dist = Math.hypot(si_dx, si_dy);
-        if (si_dist < 130) {
-          si_ctx.beginPath();
-          si_ctx.moveTo(si_p.si_x, si_p.si_y);
-          si_ctx.lineTo(si_q.si_x, si_q.si_y);
-          si_ctx.strokeStyle = `rgba(90, 140, 230, ${0.22 * (1 - si_dist / 130)})`;
-          si_ctx.lineWidth = 1;
-          si_ctx.stroke();
-        }
-      }
-
-      // 鼠标连线
-      const si_mdx = si_p.si_x - si_mouse.si_x;
-      const si_mdy = si_p.si_y - si_mouse.si_y;
-      const si_mdist = Math.hypot(si_mdx, si_mdy);
-      if (si_mdist < 170) {
-        si_ctx.beginPath();
-        si_ctx.moveTo(si_p.si_x, si_p.si_y);
-        si_ctx.lineTo(si_mouse.si_x, si_mouse.si_y);
-        si_ctx.strokeStyle = `rgba(120, 180, 255, ${0.35 * (1 - si_mdist / 170)})`;
-        si_ctx.lineWidth = 1;
-        si_ctx.stroke();
-      }
+    function si_resize() {
+      const si_dpr = window.devicePixelRatio || 1;
+      si_w = si_canvas.offsetWidth;
+      si_h = si_canvas.offsetHeight;
+      si_canvas.width = si_w * si_dpr;
+      si_canvas.height = si_h * si_dpr;
+      si_ctx.setTransform(si_dpr, 0, 0, si_dpr, 0, 0);
+      si_dots = Array.from({ length: 46 }, () => ({
+        si_x: Math.random() * si_w,
+        si_y: Math.random() * si_h,
+        si_r: Math.random() * 3 + 1.2,
+        si_vx: (Math.random() - 0.5) * 0.28,
+        si_vy: -(Math.random() * 0.22 + 0.05),
+        si_a: Math.random() * 0.28 + 0.08,
+      }));
     }
 
-    requestAnimationFrame(si_draw);
+    function si_draw() {
+      si_ctx.clearRect(0, 0, si_w, si_h);
+      si_dots.forEach((si_d) => {
+        si_d.si_x += si_d.si_vx;
+        si_d.si_y += si_d.si_vy;
+        if (si_d.si_y < -10) { si_d.si_y = si_h + 10; si_d.si_x = Math.random() * si_w; }
+        if (si_d.si_x < -10 || si_d.si_x > si_w + 10) si_d.si_vx *= -1;
+
+        si_ctx.beginPath();
+        si_ctx.arc(si_d.si_x, si_d.si_y, si_d.si_r, 0, Math.PI * 2);
+        si_ctx.fillStyle = `rgba(0, 178, 90, ${si_d.si_a})`;
+        si_ctx.fill();
+      });
+      requestAnimationFrame(si_draw);
+    }
+
+    window.addEventListener('resize', si_resize);
+    si_resize();
+    si_draw();
   }
 
-  window.addEventListener('resize', si_resize);
-  window.addEventListener('mousemove', (si_e) => {
-    si_mouse.si_x = si_e.clientX;
-    si_mouse.si_y = si_e.clientY;
-  });
-  window.addEventListener('mouseleave', () => {
-    si_mouse.si_x = -9999;
-    si_mouse.si_y = -9999;
+  /* ---------- 提示条 ---------- */
+  const si_toast = document.getElementById('si_toast');
+  let si_toastTimer = null;
+  function si_showToast(si_text) {
+    si_toast.hidden = false;
+    si_toast.textContent = si_text;
+    clearTimeout(si_toastTimer);
+    si_toastTimer = setTimeout(() => { si_toast.hidden = true; }, 2600);
+  }
+
+  /* ---------- 搜索 ---------- */
+  const si_searchInput = document.getElementById('si_search_input');
+  function si_goSearch() {
+    const si_kw = si_searchInput.value.trim();
+    location.href = si_kw ? './cars.html?si_keyword=' + encodeURIComponent(si_kw) : './cars.html';
+  }
+  document.getElementById('si_search_btn').addEventListener('click', si_goSearch);
+  si_searchInput.addEventListener('keydown', (si_e) => {
+    if (si_e.key === 'Enter') si_goSearch();
   });
 
-  si_resize();
-  si_draw();
+  /* ---------- 热门品牌 ---------- */
+  document.querySelectorAll('#si_brands .si_brand').forEach((si_btn) => {
+    si_btn.addEventListener('click', () => {
+      location.href = './cars.html?si_brand=' + encodeURIComponent(si_btn.dataset.brand);
+    });
+  });
+
+  /* ---------- 价格区间 ---------- */
+  document.querySelectorAll('#si_price_chips .si_chip').forEach((si_chip) => {
+    si_chip.addEventListener('click', () => {
+      const si_params = new URLSearchParams();
+      if (si_chip.dataset.min) si_params.set('si_price_min', si_chip.dataset.min);
+      if (si_chip.dataset.max) si_params.set('si_price_max', si_chip.dataset.max);
+      location.href = './cars.html' + (si_params.toString() ? '?' + si_params.toString() : '');
+    });
+  });
+
+  /* ---------- 能源类型 ---------- */
+  document.querySelectorAll('#si_fuel_chips .si_chip').forEach((si_chip) => {
+    si_chip.addEventListener('click', () => {
+      const si_fuel = si_chip.dataset.fuel;
+      location.href = si_fuel
+        ? './cars.html?si_fuel=' + encodeURIComponent(si_fuel)
+        : './cars.html';
+    });
+  });
+
+  /* ---------- 查看车源 ---------- */
+  document.getElementById('si_buy_submit').addEventListener('click', () => {
+    location.href = './cars.html';
+  });
+
+  /* ---------- 卖车表单 ---------- */
+  const si_phone = document.getElementById('si_sell_phone');
+  const si_code = document.getElementById('si_sell_code');
+  const si_codeBtn = document.getElementById('si_code_btn');
+
+  si_codeBtn.addEventListener('click', () => {
+    if (!/^1\d{10}$/.test(si_phone.value.trim())) {
+      si_showToast('请输入正确的 11 位手机号');
+      si_phone.focus();
+      return;
+    }
+    let si_left = 60;
+    si_codeBtn.disabled = true;
+    si_codeBtn.textContent = si_left + 's 后重发';
+    const si_timer = setInterval(() => {
+      si_left -= 1;
+      if (si_left <= 0) {
+        clearInterval(si_timer);
+        si_codeBtn.disabled = false;
+        si_codeBtn.textContent = '获取验证码';
+      } else {
+        si_codeBtn.textContent = si_left + 's 后重发';
+      }
+    }, 1000);
+    si_showToast('验证码已发送（课程演示，未真实下发）');
+    console.log('[卖车] 验证码流程已触发，手机号：', si_phone.value.trim());
+  });
+
+  function si_checkSell() {
+    if (!/^1\d{10}$/.test(si_phone.value.trim())) {
+      si_showToast('请先填写正确的手机号');
+      si_phone.focus();
+      return false;
+    }
+    if (!si_code.value.trim()) {
+      si_showToast('请填写验证码');
+      si_code.focus();
+      return false;
+    }
+    if (!document.getElementById('si_agree').checked) {
+      si_showToast('请先阅读并同意服务协议');
+      return false;
+    }
+    return true;
+  }
+
+  document.getElementById('si_eval_btn').addEventListener('click', () => {
+    if (si_checkSell()) si_showToast('估价请求已提交（课程演示，未接入评估服务）');
+  });
+
+  document.getElementById('si_sell_btn').addEventListener('click', () => {
+    if (si_checkSell()) si_showToast('卖车信息已提交（课程演示，未接入后台）');
+  });
 })();

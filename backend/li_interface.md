@@ -156,3 +156,23 @@
 ```
 
 - 修改时间：2026-12-07
+
+---
+
+## 2026-12-07 车源列表新增筛选参数（配合首页筛选区）
+
+`GET /api/cars` 在原有 si_brand、si_keyword、si_sort 基础上新增：
+
+| 参数 | 类型 | 说明 | 示例 |
+|---|---|---|---|
+| si_fuel | string | 能源类型精确匹配：纯电动 / 汽油 / 插电混动 | `/api/cars?si_fuel=纯电动` |
+| si_price_min | number | 最低价（万元，含） | `/api/cars?si_price_min=8&si_price_max=12` |
+| si_price_max | number | 最高价（万元，含） | `/api/cars?si_price_max=5` |
+
+响应结构不变，示例：
+
+```json
+{ "code": 0, "msg": "查询成功", "data": { "total": 2, "list": [ { "si_id": 4, "si_brand": "比亚迪", "si_price": "9.28" } ] } }
+```
+
+- 修改时间：2026-12-07

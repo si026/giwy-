@@ -10,6 +10,15 @@
   const si_keywordInput = document.getElementById('si_filter_keyword');
   const si_filterBtn = document.getElementById('si_filter_btn');
 
+  // 首页跳转带入的筛选条件（能源类型 / 价格区间 / 品牌）
+  const si_urlParams = new URLSearchParams(location.search);
+  const si_extraParams = {
+    si_fuel: si_urlParams.get('si_fuel') || '',
+    si_price_min: si_urlParams.get('si_price_min') || '',
+    si_price_max: si_urlParams.get('si_price_max') || '',
+  };
+  const si_urlBrand = si_urlParams.get('si_brand') || '';
+
   function si_escape(si_text) {
     const si_div = document.createElement('div');
     si_div.textContent = si_text ?? '';
@@ -35,6 +44,7 @@
           si_opt.textContent = `${si_item.si_name}（${si_item.si_total}）`;
           si_brandSelect.appendChild(si_opt);
         });
+        if (si_urlBrand) si_brandSelect.value = si_urlBrand;
       }
     } catch (si_err) {
       console.error('[品牌统计] 请求失败：', si_err.message);
@@ -49,6 +59,9 @@
     const si_params = new URLSearchParams();
     if (si_brandSelect.value) si_params.set('si_brand', si_brandSelect.value);
     if (si_sortSelect.value) si_params.set('si_sort', si_sortSelect.value);
+    Object.entries(si_extraParams).forEach(([si_k, si_v]) => {
+      if (si_v) si_params.set(si_k, si_v);
+    });
     const si_keyword = si_keywordInput.value.trim();
     if (si_keyword) si_params.set('si_keyword', si_keyword);
 
