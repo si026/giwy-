@@ -98,7 +98,7 @@ node app.js
 | 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
 | 后台-订单管理 | /admin-orders.html | 增删改查 + 搜索 + 分页 |
 
-> `frontend/news.html`、`frontend/chat.html` 为前期练习遗留页面，不属于本项目导航。
+> 后台管理页面与前台共用同一套 Supabase 数据，未登录访问会自动跳转登录页。
 
 ## 接口
 
@@ -120,6 +120,34 @@ node app.js
 | GET/POST/PUT/DELETE | /api/admin/orders | 订单管理 CRUD（需管理员） |
 
 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功；未登录返回 `code=401`。
+
+## 参考还原说明
+
+- 还原路径（二选一中的「还原已有实现」）：模仿瓜子二手车官网桌面端首页
+- 参考截图：[docs/reference-guazi-home.png](docs/reference-guazi-home.png)、[docs/reference-guazi-nav.png](docs/reference-guazi-nav.png)
+- 还原范围：顶部工具栏、主导航、首屏绿色标语、买车/卖车双卡片、页脚信息
+- 原创部分：车源列表、详情页、卖车流程页、常见问题、关于我们、登录/注册/个人中心、后台管理系统与仪表盘
+
+## JavaScript 效果清单（8 个，覆盖 6 种）
+
+| 效果 | 触发方式 | 用途 |
+|---|---|---|
+| 轮播图 | 自动每 4 秒 + 圆点点击 | 首页热门推荐 |
+| 搜索过滤 | 输入回车 / 点击搜索 / 选择筛选 | 车源列表按关键词、品牌、价格、能源筛选 |
+| 本地存储 | 搜索提交后写入 localStorage | 保存最近 5 条搜索历史，点击可复用 |
+| 表单校验 | 表单提交时正则校验 | 登录、注册、卖车预约 |
+| 图形验证码 | 页面加载绘制，点击刷新 | 登录 / 注册防机器人 |
+| 验证码倒计时 | 点击「获取验证码」 | 卖车表单 60 秒倒计时 |
+| 滚动监听 | window scroll + IntersectionObserver | 返回顶部按钮显隐、卡片渐显 |
+| 分页 / 弹窗 | 点击页码、新增、编辑 | 后台三实体列表管理 |
+
+## 动画清单（3 处，覆盖 3 种）
+
+| 动画 | 位置 | 触发条件 / 参数 |
+|---|---|---|
+| Canvas 粒子 | 首页首屏背景 | 页面常驻，requestAnimationFrame，粒子随鼠标轻微吸附 |
+| CSS transition | 车源卡片悬停、轮播切换、按钮 | hover 0.18s ease；轮播透明度 0.55s ease |
+| CSS keyframes | 车源卡片进场、骨架屏微光 | 卡片加载后 0.4s ease 上浮淡入 |
 
 ## 交互与动画
 
