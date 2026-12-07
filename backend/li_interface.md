@@ -131,11 +131,7 @@
 
 - 接口路径：`/api/db/test`
 - HTTP 方法：`POST`
-- 请求参数（Body，JSON）：
-
-```json
-{ "si_user": "root", "si_password": "root" }
-```
+- 请求参数：无（连接信息由后端读取 `backend/.env` 的 SUPABASE_URL、SUPABASE_KEY）
 
 成功响应示例：
 
@@ -144,11 +140,11 @@
   "code": 0,
   "msg": "数据库连接成功",
   "data": {
-    "si_user": "root",
-    "si_database": "si_web_24001011026",
-    "si_host": "127.0.0.1",
-    "si_version": "8.0.40",
-    "si_table_count": 1
+    "si_provider": "Supabase (PostgreSQL)",
+    "si_url": "https://<project-ref>.supabase.co",
+    "si_table": "si_car",
+    "si_row_count": 12,
+    "si_time": "2026-12-07T06:00:00.000Z"
   }
 }
 ```
@@ -156,7 +152,7 @@
 失败响应示例：
 
 ```json
-{ "code": 1, "msg": "数据库连接失败：用户名或密码错误，拒绝访问", "data": null }
+{ "code": 1, "msg": "数据库连接失败：未配置 SUPABASE_URL / SUPABASE_KEY，请在 backend/.env 中填写", "data": null }
 ```
 
 - 修改时间：2026-12-07

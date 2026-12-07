@@ -1,19 +1,18 @@
 /* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
-// 数据库连接池（读取 backend/.env）
+// Supabase 客户端（读取 backend/.env 中的 SUPABASE_URL、SUPABASE_KEY）
 
 require('dotenv').config();
-const si_mysql = require('mysql2/promise');
+const { createClient } = require('@supabase/supabase-js');
 
-const si_pool = si_mysql.createPool({
-  host: process.env.DB_HOST || '127.0.0.1',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10,
-  charset: 'utf8mb4',
-  // 本机 MySQL 8 使用 caching_sha2_password，允许获取 RSA 公钥（仅本地开发使用）
-  allowPublicKeyRetrieval: true,
+const si_url = process.env.SUPABASE_URL || '';
+const si_key = process.env.SUPABASE_KEY || '';
+
+if (!si_url || !si_key) {
+  console.warn('[Supabase] 未配置 SUPABASE_URL / SUPABASE_KEY，请在 backend/.env 中填写');
+}
+
+const si_supabase = createClient(si_url || 'http://localhost', si_key || 'missing-key', {
+  auth: { persistSession: false },
 });
 
-module.exports = si_pool;
+module.exports = si_supabase;

@@ -10,7 +10,7 @@
 
 - 前端：原生 HTML / CSS / JavaScript（零框架），`frontend/` 目录，首页含 Canvas 粒子背景动画
 - 后端：Node.js + Express，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口固定 **1026**，并以 `express.static` 托管 `frontend/`
-- 数据库：MySQL，`si_web_24001011026` 库，车源表 `si_car`（表名与字段均以 `si_` 开头），内置 12 条真实业务含义的车源数据
+- 数据库：Supabase（PostgreSQL），车源表 `si_car`（表名与字段均以 `si_` 开头），内置 12 条真实业务含义的车源数据；后端通过 `@supabase/supabase-js` 访问
 
 ## 目录结构
 
@@ -31,14 +31,14 @@ backend/                  后端
   routes/                 路由（/api）
   controllers/            控制器
   models/                 数据模型与连接池
-  .env                    数据库与端口配置（已加入 .gitignore）
+  .env                    Supabase 与端口配置（已加入 .gitignore）
   li_interface.md         接口记录（只追加）
   li_database.md          数据库记录（只追加，可完整重建）
 ```
 
 ## 运行方式
 
-1. 确认本机 MySQL 已启动（root / root）
+1. 在 `backend/.env` 中填写 Supabase 项目的 `SUPABASE_URL` 与 `SUPABASE_KEY`
 2. 双击根目录 `start.bat`，或手动执行：
 
 ```bash
@@ -56,8 +56,9 @@ node app.js
 | 首页 | /index.html | 姓名、学号、项目信息、页面导航、Canvas 粒子动画 |
 | 车源列表 | /cars.html | 品牌筛选、关键词搜索、价格/里程排序 |
 | 车源详情 | /car-detail.html?si_id=1 | 单车源完整信息 |
-| 数据库连接测试 | /database.html | 输入用户名密码，验证 MySQL 连接并提示成功/失败 |
-| AI 智能助手 | /chat.html | 流式对话（Supabase Edge Function） |
+| 数据库连接测试 | /database.html | 验证 Supabase 连接并提示成功/失败 |
+
+> `frontend/news.html`、`frontend/chat.html` 为前期练习遗留页面，不属于本项目导航。
 
 ## 接口
 
