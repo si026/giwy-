@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：项目首页（瓜子二手车 · Canvas 背景动画 + 页面导航） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瓜子二手车 · 司雅博 24001011026</title>
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <!-- Canvas 粒子背景动画 -->
+  <canvas id="si_canvas" class="si_canvas"></canvas>
+
+  <header class="si_header">
+    <span class="si_badge">高级网页设计 I · 三级项目 · 瓜子二手车（模仿）</span>
+  </header>
+
+  <main class="si_main">
+    <section class="si_profile">
+      <h1 class="si_name">司雅博</h1>
+      <p class="si_student">学号：24001011026</p>
+      <p class="si_project">项目名称：瓜子二手车交易平台</p>
+      <p class="si_category">项目类别：自选 · 模仿类（模仿瓜子二手车官网）</p>
+      <p class="si_stack">原生 HTML / CSS / JavaScript + Node.js / Express + MySQL · 端口 1026</p>
+    </section>
+
+    <nav class="si_nav">
+      <a class="si_nav_card" href="./cars.html">
+        <span class="si_nav_index">01</span>
+        <b>车源列表</b>
+        <span class="si_nav_desc">品牌筛选 · 关键词搜索 · 价格排序 · 车源详情</span>
+      </a>
+      <a class="si_nav_card" href="./database.html">
+        <span class="si_nav_index">02</span>
+        <b>数据库连接测试</b>
+        <span class="si_nav_desc">输入用户名密码，验证 MySQL 连接状态</span>
+      </a>
+      <a class="si_nav_card" href="./chat.html">
+        <span class="si_nav_index">03</span>
+        <b>AI 智能助手</b>
+        <span class="si_nav_desc">流式对话 · 选车咨询与问题答疑</span>
+      </a>
+    </nav>
+
+    <section class="si_tips">
+      <p>后端接口统一前缀 <code>/api</code>，端口 <code>1026</code>，由 Express 托管本页面。</p>
+      <p>测试接口：<code>/api/health</code> · <code>/api/cars</code> · <code>/api/cars/brands</code></p>
+    </section>
+  </main>
+
+  <footer class="si_footer">司雅博 · 24001011026 · 瓜子二手车（模仿）课程综合网页开发项目</footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

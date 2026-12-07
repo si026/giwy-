@@ -1,0 +1,185 @@
+/* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+/* 首页样式：Canvas 背景 + 玻璃拟态卡片导航 */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: #e8edf6;
+  overflow-x: hidden;
+}
+
+/* Canvas 背景 */
+.si_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+/* 顶部徽标 */
+.si_header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 26px 20px 0;
+}
+
+.si_badge {
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: #9fb3d9;
+  border: 1px solid rgba(120, 160, 230, 0.35);
+  background: rgba(20, 34, 60, 0.55);
+  padding: 6px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+/* 主体 */
+.si_main {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 46px 22px 36px;
+}
+
+.si_profile {
+  text-align: center;
+  margin-bottom: 42px;
+  animation: si_fade_up 0.8s ease both;
+}
+
+.si_name {
+  font-size: 56px;
+  letter-spacing: 14px;
+  font-weight: 800;
+  background: linear-gradient(120deg, #ffffff 20%, #7fb2ff 55%, #4d7cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 46px rgba(90, 140, 255, 0.28);
+}
+
+.si_student,
+.si_project,
+.si_category {
+  font-size: 15px;
+  color: #b8c6e2;
+  margin-top: 10px;
+}
+
+.si_stack {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #7e90b3;
+  letter-spacing: 0.5px;
+}
+
+/* 导航卡片 */
+.si_nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.si_nav_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(120, 160, 230, 0.22);
+  background: rgba(16, 27, 48, 0.62);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: #e8edf6;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  animation: si_fade_up 0.8s ease both;
+}
+
+.si_nav_card:nth-child(1) { animation-delay: 0.08s; }
+.si_nav_card:nth-child(2) { animation-delay: 0.16s; }
+.si_nav_card:nth-child(3) { animation-delay: 0.24s; }
+
+.si_nav_card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(110, 160, 255, 0.75);
+  box-shadow: 0 16px 40px rgba(40, 90, 200, 0.28);
+}
+
+.si_nav_card::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -40%;
+  width: 90%;
+  height: 180%;
+  background: radial-gradient(circle, rgba(90, 140, 255, 0.22), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.si_nav_card:hover::after { opacity: 1; }
+
+.si_nav_index {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #6e9cff;
+}
+
+.si_nav_card b {
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.si_nav_desc {
+  font-size: 13px;
+  color: #8fa3c7;
+  line-height: 1.6;
+}
+
+/* 提示 */
+.si_tips {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #6f82a5;
+  line-height: 2;
+}
+
+.si_tips code {
+  color: #8db4ff;
+  background: rgba(80, 130, 230, 0.12);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+/* 页脚 */
+.si_footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 12.5px;
+  color: #56688a;
+  padding: 26px 20px 30px;
+}
+
+@keyframes si_fade_up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 响应式 */
+@media (max-width: 860px) {
+  .si_name { font-size: 40px; letter-spacing: 8px; }
+  .si_nav { grid-template-columns: 1fr; }
+  .si_main { padding-top: 32px; }
+}

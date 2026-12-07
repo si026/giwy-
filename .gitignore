@@ -1,0 +1,16 @@
+# 依赖与本地配置
+node_modules/
+.env
+*.log
+
+# 非本项目的历史目录（此工作区早期练习文件）
+.trae/
+.uploads/
+.screenshots/
+.trae-html-share-packages/
+site/
+siyabo/
+yuanlei/
+resume_chat/
+supabase/
+skills-lock.json

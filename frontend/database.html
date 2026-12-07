@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：数据库连接测试（输入用户名密码，验证 MySQL 连接） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 · 司雅博</title>
+  <link rel="stylesheet" href="css/database.css" />
+</head>
+<body>
+  <header class="si_db_header">
+    <a class="si_db_back" href="./index.html">← 返回首页</a>
+    <h1>数据库连接测试</h1>
+    <p>输入 MySQL 用户名与密码，向后端 <code>/api/db/test</code> 发起真实连接验证</p>
+  </header>
+
+  <main class="si_db_main">
+    <form class="si_db_form" id="si_db_form" autocomplete="off">
+      <label class="si_db_label" for="si_db_user">用户名</label>
+      <input class="si_db_input" id="si_db_user" type="text" placeholder="例如：root" value="root" required />
+
+      <label class="si_db_label" for="si_db_password">密码</label>
+      <input class="si_db_input" id="si_db_password" type="password" placeholder="请输入数据库密码" value="root" required />
+
+      <button class="si_db_btn" id="si_db_btn" type="submit">连接数据库</button>
+    </form>
+
+    <div class="si_db_status" id="si_db_status" hidden></div>
+
+    <section class="si_db_help">
+      <h2>说明</h2>
+      <ul>
+        <li>后端默认连接本机 MySQL，数据库名由 <code>backend/.env</code> 的 <code>DB_NAME</code> 指定。</li>
+        <li>连接成功后显示 MySQL 版本与当前库的表数量。</li>
+        <li>接口返回统一格式：<code>{ code, msg, data }</code>，code=0 表示成功。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/database.js"></script>
+</body>
+</html>
