@@ -1,0 +1,42 @@
+/* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash */
+/* iconfont 图标库（来自本人 iconfont 项目「司雅博1026」，已下载到本地，类名统一 si_ 前缀） */
+
+@font-face {
+  font-family: "si_iconfont";
+  src: url('iconfont.woff2') format('woff2'),
+       url('iconfont.woff') format('woff'),
+       url('iconfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.si_ifont {
+  font-family: "si_iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.si_icon_xihuan:before { content: "\e61d"; }
+.si_icon_wuliyoutuihuo:before { content: "\e61c"; }
+.si_icon_fangxiangpan:before { content: "\e64a"; }
+.si_icon_dui:before { content: "\e615"; }
+.si_icon_guanfangjiancebaozhi:before { content: "\e65a"; }
+.si_icon_yunshubaozhangdui:before { content: "\e70a"; }
+.si_icon_shouhou:before { content: "\e602"; }
+.si_icon_suv:before { content: "\e62f"; }
+.si_icon_liangxiangche:before { content: "\e632"; }
+.si_icon_lvxingche:before { content: "\e633"; }
+.si_icon_sanxiangche:before { content: "\e635"; }
+.si_icon_shangwuche:before { content: "\e66c"; }
+.si_icon_keche:before { content: "\e664"; }
+.si_icon_jeep:before { content: "\e869"; }
+.si_icon_che:before { content: "\e614"; }
+.si_icon_huoche:before { content: "\e613"; }
+.si_icon_yingyong:before { content: "\e60d"; }
+.si_icon_wangluo:before { content: "\e62e"; }
+.si_icon_jinbi:before { content: "\eba1"; }
+.si_icon_xiaochengxu:before { content: "\e63c"; }

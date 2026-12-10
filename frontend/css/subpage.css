@@ -553,6 +553,9 @@ button { font-family: inherit; cursor: pointer; }
 .si_reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
 .si_reveal.si_in { opacity: 1; transform: translateY(0); }
 
+/* iconfont 图标 */
+.si_step_icon { display: block; font-size: 28px; color: var(--si_green); margin-bottom: 8px; }
+
 /* 车源卡片封面品牌图标 */
 .si_car_cover_logo { width: 30px; height: 30px; object-fit: contain; opacity: 0.75; margin-bottom: 6px; display: block; }
 .si_car_cover span { display: block; }

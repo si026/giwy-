@@ -631,6 +631,11 @@ a { text-decoration: none; color: inherit; }
 
 .si_slide_dots button.si_on { width: 20px; background: #fff; }
 
+/* iconfont 图标应用 */
+.si_sell_points .si_ifont { width: auto; height: auto; border: none; background: none; font-size: 15px; color: var(--si_green); margin-right: 8px; }
+.si_sell_points .si_ifont::after { content: none; }
+.si_top_links .si_ifont { font-size: 13px; margin-right: 4px; }
+
 /* 品牌图标（本地 SVG） */
 .si_brand_icon.si_has_logo { border: none; background: transparent; }
 .si_brand_icon.si_has_logo img { width: 32px; height: 32px; object-fit: contain; display: block; }

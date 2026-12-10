@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-10 | 我之前文件的 iconfont 可以用（复用本人 iconfont 项目「司雅博1026」：字体文件复制到 frontend/fonts，重写类名为 si_icon_ 前缀，接入首页卖车卖点、顶部小程序/下载APP、卖车流程 4 步图标） | DeepSeek-V4.1-Flash |
 | 2026-12-10 | 我想要增加大众等车辆图标，我需要怎么做（新增 frontend/images/brands 品牌 SVG：7 个来自 Simple Icons 下载到本地，奔驰/别克/比亚迪/吉利/五菱自绘；新增 js/brand-icons.js 做中文品牌到图标的映射，首页热门品牌与车源卡片封面接入） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | SiliconFlow key 在哪找 / sk-***（新增 AI 选车助手：后端 /api/ai/chat 读取车源上下文调用 deepseek-ai/DeepSeek-V4-Flash，密钥写入 backend/.env；新增 ai.html 对话页，支持快捷提问与本地记录，浏览器联调通过） | DeepSeek-V4.1-Flash |
 | 2026-12-07 | 按照项目指导书看是否符合要求（对照 20 项评分标准自查：补充参考截图 docs/、后台页脚、清理无关文件 news/chat/vendor/database.md，README 增加 JS 效果与动画清单） | DeepSeek-V4.1-Flash |
