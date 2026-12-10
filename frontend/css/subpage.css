@@ -553,6 +553,10 @@ button { font-family: inherit; cursor: pointer; }
 .si_reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
 .si_reveal.si_in { opacity: 1; transform: translateY(0); }
 
+/* 车源卡片封面品牌图标 */
+.si_car_cover_logo { width: 30px; height: 30px; object-fit: contain; opacity: 0.75; margin-bottom: 6px; display: block; }
+.si_car_cover span { display: block; }
+
 @media (max-width: 960px) {
   .si_cars_grid { grid-template-columns: repeat(2, 1fr); }
   .si_sell_wrap { grid-template-columns: 1fr; }

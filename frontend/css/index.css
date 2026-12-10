@@ -631,6 +631,10 @@ a { text-decoration: none; color: inherit; }
 
 .si_slide_dots button.si_on { width: 20px; background: #fff; }
 
+/* 品牌图标（本地 SVG） */
+.si_brand_icon.si_has_logo { border: none; background: transparent; }
+.si_brand_icon.si_has_logo img { width: 32px; height: 32px; object-fit: contain; display: block; }
+
 /* ================= 响应式 ================= */
 @media (max-width: 1080px) {
   .si_hero_text { left: 24px; }

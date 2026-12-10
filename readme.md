@@ -50,6 +50,7 @@ frontend/                 前端页面
   app.html                下载 APP
   ai.html                 AI 选车助手（大模型对话）
   css/ js/ images/ fonts/ 样式、脚本与静态资源（图标为本地 SVG Sprite）
+  images/brands/          12 个品牌车标 SVG（7 个下载自 Simple Icons，5 个自绘）
   js/vendor/echarts.min.js  本地 ECharts（非 CDN 引用）
 backend/                  后端
   app.js                  Express 入口
