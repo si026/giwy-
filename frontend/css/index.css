@@ -365,29 +365,13 @@ a { text-decoration: none; color: inherit; }
   height: 30px;
 }
 
-.si_car_icon {
-  position: relative;
-  width: 28px;
-  height: 11px;
-  background: #a8b0ba;
-  border-radius: 6px 9px 3px 3px;
-  display: inline-block;
+.si_level .si_ifont {
+  font-size: 21px;
+  color: #8d95a1;
+  transition: 0.18s;
 }
 
-.si_car_icon::before,
-.si_car_icon::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #7d8692;
-  border: 1.5px solid #fff;
-}
-
-.si_car_icon::before { left: 3px; }
-.si_car_icon::after { right: 3px; }
+.si_level:hover .si_ifont { color: var(--si_green); }
 
 /* 买车提交 */
 .si_buy_submit {
