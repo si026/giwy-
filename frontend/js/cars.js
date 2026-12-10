@@ -133,10 +133,8 @@
       si_grid.innerHTML = si_list
         .map((si_car) => {
           const si_altClass = ['', 'si_alt1', 'si_alt2', 'si_alt3'][si_car.si_id % 4];
-          const si_logoFile = window.si_brandLogoFile ? window.si_brandLogoFile(si_car.si_brand) : '';
-          const si_logo = si_logoFile
-            ? `<img class="si_car_cover_logo" src="./images/brands/${si_logoFile}.svg" alt="${si_escape(si_car.si_brand)}" loading="lazy" />`
-            : '';
+          const si_iconCls = (window.si_brandIconClass && window.si_brandIconClass(si_car.si_brand)) || 'si_icon_che';
+          const si_logo = `<i class="si_ifont ${si_iconCls} si_car_cover_logo"></i>`;
           return `
             <a class="si_car_card" href="./car-detail.html?si_id=${si_car.si_id}">
               <div class="si_car_cover ${si_altClass}">${si_logo}<span>${si_escape(si_car.si_brand)}</span></div>

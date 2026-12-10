@@ -639,6 +639,7 @@ a { text-decoration: none; color: inherit; }
 /* 品牌图标（本地 SVG） */
 .si_brand_icon.si_has_logo { border: none; background: transparent; }
 .si_brand_icon.si_has_logo img { width: 32px; height: 32px; object-fit: contain; display: block; }
+.si_brand_icon.si_has_logo i { font-size: 30px; color: #33413a; display: block; }
 
 /* ================= 响应式 ================= */
 @media (max-width: 1080px) {

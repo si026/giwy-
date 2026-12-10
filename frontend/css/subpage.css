@@ -557,8 +557,8 @@ button { font-family: inherit; cursor: pointer; }
 .si_step_icon { display: block; font-size: 28px; color: var(--si_green); margin-bottom: 8px; }
 
 /* 车源卡片封面品牌图标 */
-.si_car_cover_logo { width: 30px; height: 30px; object-fit: contain; opacity: 0.75; margin-bottom: 6px; display: block; }
-.si_car_cover span { display: block; }
+.si_car_cover_logo { font-size: 36px; line-height: 1; color: #fff; opacity: 0.92; margin-bottom: 6px; display: block; }
+.si_car_cover span { display: block; font-size: 19px; letter-spacing: 2px; }
 
 @media (max-width: 960px) {
   .si_cars_grid { grid-template-columns: repeat(2, 1fr); }

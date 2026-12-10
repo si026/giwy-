@@ -40,3 +40,13 @@
 .si_icon_wangluo:before { content: "\e62e"; }
 .si_icon_jinbi:before { content: "\eba1"; }
 .si_icon_xiaochengxu:before { content: "\e63c"; }
+
+/* 品牌车标（iconfont 图标库新增） */
+.si_icon_fengtian:before { content: "\e616"; }
+.si_icon_aodi:before { content: "\e656"; }
+.si_icon_dazhong:before { content: "\e634"; }
+.si_icon_tesila:before { content: "\e658"; }
+.si_icon_baoma:before { content: "\e601"; }
+.si_icon_bentian:before { content: "\e636"; }
+.si_icon_byd:before { content: "\e60e"; }
+.si_icon_wuling:before { content: "\e6e5"; }
