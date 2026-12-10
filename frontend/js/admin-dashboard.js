@@ -19,23 +19,56 @@
 
   const si_green = '#00b25a';
 
-  // 品牌柱状图
+  // 品牌车源数量：横向条形图，按数量降序，直接标注台数与占比
+  const si_brandSorted = [...si_brand].sort((si_a, si_b) => si_b.si_value - si_a.si_value);
+  const si_brandTotal = si_brandSorted.reduce((si_sum, si_i) => si_sum + Number(si_i.si_value), 0) || 1;
+
   const si_brandChart = echarts.init(document.getElementById('si_chart_brand'));
   si_brandChart.setOption({
-    grid: { left: 40, right: 16, top: 20, bottom: 46 },
-    tooltip: { trigger: 'axis' },
-    xAxis: {
-      type: 'category',
-      data: si_brand.map((si_i) => si_i.si_name),
-      axisLabel: { interval: 0, rotate: 32, fontSize: 11, color: '#5f6670' },
-      axisLine: { lineStyle: { color: '#e6e8ec' } },
+    grid: { left: 66, right: 78, top: 10, bottom: 10 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: (si_items) => {
+        const si_item = si_items[0];
+        const si_pct = ((si_item.value / si_brandTotal) * 100).toFixed(1);
+        return `${si_item.name}<br/>车源 ${si_item.value} 台 · 占比 ${si_pct}%`;
+      },
     },
-    yAxis: { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#f1f4f2' } }, axisLabel: { color: '#8a939e' } },
+    xAxis: {
+      type: 'value',
+      minInterval: 1,
+      splitLine: { lineStyle: { color: '#f1f4f2' } },
+      axisLabel: { color: '#8a939e' },
+    },
+    yAxis: {
+      type: 'category',
+      inverse: true,
+      data: si_brandSorted.map((si_i) => si_i.si_name),
+      axisLine: { lineStyle: { color: '#e6e8ec' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#5f6670', fontSize: 12 },
+    },
     series: [{
       type: 'bar',
-      data: si_brand.map((si_i) => si_i.si_value),
-      barWidth: 18,
-      itemStyle: { color: si_green, borderRadius: [4, 4, 0, 0] },
+      data: si_brandSorted.map((si_i) => si_i.si_value),
+      barWidth: 14,
+      showBackground: true,
+      backgroundStyle: { color: '#f5f8f6', borderRadius: 7 },
+      itemStyle: {
+        borderRadius: 7,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#00b25a' },
+          { offset: 1, color: '#57c48b' },
+        ]),
+      },
+      label: {
+        show: true,
+        position: 'right',
+        color: '#3d4a43',
+        fontSize: 12,
+        formatter: (si_p) => `${si_p.value} 台`,
+      },
     }],
   });
 

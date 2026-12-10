@@ -124,3 +124,59 @@ where not exists (select 1 from public.si_order);
 ```
 
 - 修改时间：2026-12-07
+
+---
+
+## 2026-12-10 追加 12 条车源（丰富品牌分布）
+
+```sql
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '大众 帕萨特 2020款 330TSI 精英版','大众','帕萨特 330TSI 精英版',2020,11.20,4.80,'上海','自动','汽油','一手商务用车，保养记录完整，内饰整洁，支持第三方检测。',1320, now() - interval '1 day'
+where not exists (select 1 from public.si_car where si_title = '大众 帕萨特 2020款 330TSI 精英版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '大众 途观L 2021款 330TSI 智享版','大众','途观L 330TSI 智享版',2021,15.60,3.60,'北京','自动','汽油','个人一手 SUV，全景天窗，无事故无泡水，手续齐全。',1460, now() - interval '2 day'
+where not exists (select 1 from public.si_car where si_title = '大众 途观L 2021款 330TSI 智享版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '大众 高尔夫 2019款 280TSI DSG舒适型','大众','高尔夫 280TSI DSG舒适型',2019,8.90,6.20,'成都','自动','汽油','城市代步小车，操控灵活，双离合工况正常。',880, now() - interval '3 day'
+where not exists (select 1 from public.si_car where si_title = '大众 高尔夫 2019款 280TSI DSG舒适型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '丰田 凯美瑞 2020款 2.0G 豪华版','丰田','凯美瑞 2.0G 豪华版',2020,12.80,4.50,'广州','自动','汽油','家用中型轿车，油耗稳定，全程 4S 店保养。',1720, now() - interval '4 day'
+where not exists (select 1 from public.si_car where si_title = '丰田 凯美瑞 2020款 2.0G 豪华版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '丰田 RAV4荣放 2021款 2.0L CVT两驱风尚版','丰田','RAV4荣放 2.0L CVT两驱风尚版',2021,14.30,2.80,'深圳','自动','汽油','准新 SUV，里程少，原厂质保期内，可当天过户。',1590, now() - interval '5 day'
+where not exists (select 1 from public.si_car where si_title = '丰田 RAV4荣放 2021款 2.0L CVT两驱风尚版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '本田 思域 2021款 240TURBO CVT劲动版','本田','思域 240TURBO CVT劲动版',2021,10.60,3.10,'杭州','自动','汽油','年轻家用车，动力充沛，无重大事故，支持复检。',1380, now() - interval '6 day'
+where not exists (select 1 from public.si_car where si_title = '本田 思域 2021款 240TURBO CVT劲动版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '本田 CR-V 2020款 240TURBO CVT两驱舒适版','本田','CR-V 240TURBO CVT两驱舒适版',2020,13.90,4.90,'南京','自动','汽油','家用 SUV，空间宽敞，保养记录可查，车况稳定。',1540, now() - interval '7 day'
+where not exists (select 1 from public.si_car where si_title = '本田 CR-V 2020款 240TURBO CVT两驱舒适版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '比亚迪 汉EV 2021款 605KM 尊贵型','比亚迪','汉EV 605KM 尊贵型',2021,16.50,3.30,'深圳','自动','纯电动','电池健康度 95%，支持快充，随车充电桩可协商。',2380, now() - interval '8 day'
+where not exists (select 1 from public.si_car where si_title = '比亚迪 汉EV 2021款 605KM 尊贵型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '比亚迪 宋PLUS DM-i 2022款 110KM 旗舰型','比亚迪','宋PLUS DM-i 110KM 旗舰型',2022,12.40,2.10,'西安','自动','插电混动','准新车，混动油耗低，原厂质保内，配置齐全。',1960, now() - interval '9 day'
+where not exists (select 1 from public.si_car where si_title = '比亚迪 宋PLUS DM-i 2022款 110KM 旗舰型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '特斯拉 Model Y 2021款 长续航全轮驱动版','特斯拉','Model Y 长续航全轮驱动版',2021,21.80,4.20,'上海','自动','纯电动','官方检测电池健康度 92%，无结构性损伤，支持超充。',2860, now() - interval '10 day'
+where not exists (select 1 from public.si_car where si_title = '特斯拉 Model Y 2021款 长续航全轮驱动版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '宝马 5系 2020款 530Li 领先型 M运动套装','宝马','530Li 领先型 M运动套装',2020,28.60,5.40,'苏州','自动','汽油','豪华品牌轿车，M 运动套装，保养均在授权店完成。',2240, now() - interval '11 day'
+where not exists (select 1 from public.si_car where si_title = '宝马 5系 2020款 530Li 领先型 M运动套装');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '奥迪 Q5L 2020款 45 TFSI 尊享时尚型','奥迪','Q5L 45 TFSI 尊享时尚型',2020,24.90,4.60,'青岛','自动','汽油','四驱 SUV，车况良好，无事故记录，两把钥匙齐全。',2050, now() - interval '12 day'
+where not exists (select 1 from public.si_car where si_title = '奥迪 Q5L 2020款 45 TFSI 尊享时尚型');
+```
+
+- 修改时间：2026-12-10
