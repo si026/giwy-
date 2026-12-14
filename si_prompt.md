@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-14 | 好的，按这个方案修改（后台 /api/admin/stats 趋势统计改为动态锚点：当订单日期全部滚出「今天往前 6 天」时，自动以最新订单日为窗口终点，避免演示期过后趋势图再次变平；重启服务并验证趋势 12-08=1/12-09=2/12-10=1/12-11=2/12-12=1/12-13=2/12-14=1） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 数据看板的订单趋势图呢（排查发现折线图容器与 canvas 正常，但 10 条订单创建时间都落在 12-01~12-07，超出「近 7 天」区间导致数据全为 0；通过 Supabase MCP 将订单时间分散到 12-08~12-14，趋势变为 1/2/1/2/1/2/1，SQL 同步到 si_database.md） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 直卖场也加入图片（direct.html 引入 js/car-images.js，车源卡片由品牌图标封面改为本地实拍图；浏览器验证 36 张卡片图片全部加载成功、无 404） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 使用课外技术或较深层次课内技术实现扩展效果（新增 PWA：manifest.webmanifest + sw.js 预缓存与 stale-while-revalidate 缓存策略 + offline.html 离线兜底 + js/si_pwa.js 注册与 beforeinstallprompt 一键安装；desktop.html 增加安装区块与图标；新增 js/si_idb.js，最近浏览改为 localStorage 与 IndexedDB 双写、首页优先读 IndexedDB 并自动清理仅留 20 条；生成 192/512 应用图标） | DeepSeek-V4.1-Flash |

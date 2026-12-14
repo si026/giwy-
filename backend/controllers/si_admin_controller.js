@@ -220,11 +220,29 @@ async function si_adminStats(si_req, si_res) {
     const si_statusDist = Object.entries(si_statusMap).map(([si_name, si_value]) => ({ si_name, si_value }));
 
     // 近 7 天订单趋势
+    // 窗口锚点规则：订单日期若全部滚出「今天往前 6 天」，则以最新订单日为窗口终点，
+    // 避免演示时订单时间过期导致趋势图全为 0；否则正常以今天为终点。
+    const si_dayKey = (si_d) =>
+      `${si_d.getFullYear()}-${String(si_d.getMonth() + 1).padStart(2, '0')}-${String(si_d.getDate()).padStart(2, '0')}`;
+
+    const si_orderDays = si_orders.data
+      .map((si_o) => String(si_o.si_created_at || '').slice(0, 10))
+      .filter(Boolean)
+      .sort();
+
+    let si_anchor = new Date();
+    si_anchor.setHours(0, 0, 0, 0);
+    if (si_orderDays.length) {
+      const si_latest = new Date(`${si_orderDays[si_orderDays.length - 1]}T00:00:00`);
+      const si_gapDays = Math.round((si_anchor - si_latest) / 86400000);
+      if (si_gapDays > 6) si_anchor = si_latest;
+    }
+
     const si_trend = [];
     for (let si_i = 6; si_i >= 0; si_i -= 1) {
-      const si_day = new Date();
+      const si_day = new Date(si_anchor);
       si_day.setDate(si_day.getDate() - si_i);
-      const si_key = `${si_day.getFullYear()}-${String(si_day.getMonth() + 1).padStart(2, '0')}-${String(si_day.getDate()).padStart(2, '0')}`;
+      const si_key = si_dayKey(si_day);
       const si_count = si_orders.data.filter((si_o) => String(si_o.si_created_at || '').slice(0, 10) === si_key).length;
       si_trend.push({ si_date: `${String(si_day.getMonth() + 1).padStart(2, '0')}-${String(si_day.getDate()).padStart(2, '0')}`, si_count });
     }
