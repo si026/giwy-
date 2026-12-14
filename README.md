@@ -29,9 +29,9 @@
 ```
 AGENTS.md                 开发规范
 readme.md                 项目说明（本文件）
-li_prompt.md              提示词记录（只追加，11 条）
-li_interface.md           接口文档（根目录交付版）
-li_database.md            数据库文档（根目录交付版，可完整重建）
+si_prompt.md              提示词记录（只追加，30 条）
+si_interface.md           接口文档（根目录交付版）
+si_database.md            数据库文档（根目录交付版，可完整重建）
 start.bat                 一键启动后端服务
 frontend/                 前端页面
   index.html              首页（搜索、绿色标语、买车/卖车双卡片、轮播、Canvas 动画）
@@ -66,8 +66,8 @@ backend/                  后端
   models/                 数据访问（公开 / 管理端 Supabase 客户端）
   utils/                  密码加密、JWT
   .env                    Supabase、JWT 配置（已加入 .gitignore）
-  li_interface.md         接口记录（只追加）
-  li_database.md          数据库记录（只追加，可完整重建）
+  si_interface.md         接口记录（只追加）
+  si_database.md          数据库记录（只追加，可完整重建）
 ```
 
 ## 运行方式
