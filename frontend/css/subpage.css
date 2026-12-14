@@ -53,6 +53,8 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 1px;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .si_cars_logo span {
@@ -74,7 +76,7 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 0;
 }
 
-.si_cars_nav { display: flex; gap: 4px; margin-left: auto; }
+.si_cars_nav { display: flex; gap: 4px; margin-left: auto; min-width: 0; }
 
 .si_cars_nav a {
   position: relative;
@@ -570,7 +572,10 @@ button { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 620px) {
   .si_cars_grid { grid-template-columns: 1fr; }
-  .si_cars_bar { gap: 10px; }
+  .si_cars_bar { gap: 8px; height: 52px; padding: 0 14px; }
+  .si_cars_logo { font-size: 16px; gap: 6px; letter-spacing: 0; }
+  .si_cars_logo span { width: 28px; height: 28px; font-size: 11px; }
+  .si_cars_logo em { display: none; }
   .si_cars_nav { gap: 0; overflow-x: auto; }
   .si_cars_nav a { padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
   .si_detail_head { flex-direction: column; }

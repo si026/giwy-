@@ -44,7 +44,7 @@ a { text-decoration: none; color: inherit; }
   gap: 18px;
 }
 
-.si_logo { display: flex; align-items: center; gap: 8px; }
+.si_logo { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
 
 .si_logo_mark {
   width: 34px;
@@ -67,6 +67,8 @@ a { text-decoration: none; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .si_caret {
@@ -643,4 +645,25 @@ a { text-decoration: none; color: inherit; }
   .si_nav_inner { gap: 18px; overflow-x: auto; }
   .si_row { flex-direction: column; gap: 6px; }
   .si_row_label { line-height: 1.6; width: auto; }
+}
+
+/* 手机宽度：顶部工具条改为两行（logo + 登录 / 搜索框整行） */
+@media (max-width: 620px) {
+  .si_topbar_inner { height: auto; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  .si_city { display: none; }
+  .si_logo_text { font-size: 17px; }
+  .si_search { order: 5; flex: 1 1 100%; max-width: none; height: 34px; }
+  .si_top_links { margin-left: auto; gap: 12px; }
+  .si_nav_inner { gap: 16px; padding: 0 14px; height: 42px; }
+  .si_nav_inner a { font-size: 13.5px; white-space: nowrap; }
+  .si_hero { height: 320px; }
+  .si_hero_text { left: 16px; top: 46px; }
+  .si_hero_line1 { font-size: 18px; }
+  .si_hero_line2, .si_hero_line3 { font-size: 30px; letter-spacing: 2px; }
+  .si_mascot { display: none; }
+  .si_panels { margin-top: -60px; padding: 0 14px 32px; }
+  .si_slide { flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 0 20px; }
+  .si_slide h3 { font-size: 16px; }
+  .si_slide p { font-size: 12.5px; }
+  .si_footer_inner { flex-direction: column; gap: 16px; }
 }
