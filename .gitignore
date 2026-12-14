@@ -9,6 +9,9 @@ node_modules/
 # 课程提交物（zip / PDF / 导出文件不入库）
 交付物/
 
+# 本地工具缓存
+.workbuddy/
+
 # 非本项目的历史目录（此工作区早期练习文件）
 .trae/
 .uploads/
