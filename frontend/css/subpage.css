@@ -717,4 +717,9 @@ button { font-family: inherit; cursor: pointer; }
   .si_detail_checks, .si_detail_relate_grid { grid-template-columns: 1fr; }
   .si_detail_buy h1 { font-size: 19px; }
   .si_detail_price { font-size: 24px; }
+  .si_detail_card { padding: 18px 14px; }
+  .si_detail_photo { aspect-ratio: 16 / 9; }
+  .si_detail_oldprice { display: block; margin-top: 2px; }
+  .si_detail_actions button { flex: 1 1 0; min-width: 120px; }
+  .si_detail_h2 { margin: 18px 0 10px; }
 }

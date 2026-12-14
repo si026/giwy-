@@ -118,3 +118,15 @@ button { font-family: inherit; cursor: pointer; }
   .si_chart_grid { grid-template-columns: 1fr; }
   .si_admin_side { width: 170px; }
 }
+
+/* 手机宽度：表格横向滚动，首列固定便于对照 */
+@media (max-width: 768px) {
+  .si_table_card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .si_table { min-width: 760px; }
+  .si_table th:first-child,
+  .si_table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .si_table th:first-child { background: #f8faf9; z-index: 2; }
+  .si_pager { flex-direction: column; gap: 8px; }
+  .si_modal_grid { grid-template-columns: 1fr; }
+  .si_modal_box { padding: 18px 16px; }
+}
