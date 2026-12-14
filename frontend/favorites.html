@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：我的收藏（读取本地存储的收藏车源，支持取消收藏） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的收藏 · 瓜子二手车</title>
+  <link rel="stylesheet" href="css/subpage.css" />
+  <link rel="stylesheet" href="fonts/iconfont.css" />
+</head>
+<body>
+  <header class="si_cars_header">
+    <div class="si_cars_bar">
+      <a class="si_cars_logo" href="./index.html"><span>瓜子</span>二手车<em>模仿站</em></a>
+      <nav class="si_cars_nav">
+        <a href="./index.html">首页</a>
+        <a href="./sell.html">高价卖车</a>
+        <a href="./cars.html">买车</a>
+        <a href="./direct.html">直卖场</a>
+        <a href="./faq.html">常见问题</a>
+        <a href="./about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="si_cars_main">
+    <section class="si_cars_hero">
+      <h1>我的收藏</h1>
+      <p>收藏的车源保存在本机浏览器，共 <b id="si_fav_total">0</b> 台，随时回来看</p>
+    </section>
+
+    <div class="si_cars_grid" id="si_fav_grid"></div>
+
+    <div class="si_fav_empty" id="si_fav_empty" hidden>
+      <i class="si_ifont si_icon_xihuan"></i>
+      <p>还没有收藏任何车源</p>
+      <a class="si_btn_green" href="./cars.html">去挑选车源</a>
+    </div>
+  </main>
+
+  <footer class="si_cars_footer">
+    瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
+  </footer>
+
+  <div class="si_toast" id="si_toast" hidden></div>
+
+  <script src="js/brand-icons.js"></script>
+  <script src="js/car-images.js"></script>
+  <script src="js/favorites.js"></script>
+</body>
+</html>

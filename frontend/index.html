@@ -35,6 +35,7 @@
         <a href="./mini.html"><i class="si_ifont si_icon_xiaochengxu"></i>小程序</a>
         <a href="./app.html"><i class="si_ifont si_icon_yingyong"></i>下载APP</a>
         <a href="./ai.html">AI选车</a>
+        <a href="./favorites.html">我的收藏</a>
         <a href="./sell.html">我要卖车</a>
         <a class="si_login" href="./login.html">登录</a>
       </nav>
@@ -185,6 +186,23 @@
     </section>
   </main>
 
+  <!-- 数据洞察：价格区间分布（ECharts 本地文件） + 最近浏览 -->
+  <section class="si_insight_wrap">
+    <div class="si_insight">
+      <div class="si_insight_head">
+        <h2>车源价格区间分布</h2>
+        <p>实时统计在售车源的成交价区间，鼠标悬停查看具体数量</p>
+      </div>
+      <div class="si_insight_chart" id="si_price_chart"></div>
+    </div>
+
+    <aside class="si_recent" id="si_recent" hidden>
+      <h3>最近浏览</h3>
+      <ul class="si_recent_list" id="si_recent_list"></ul>
+      <a class="si_recent_more" href="./favorites.html">查看我的收藏</a>
+    </aside>
+  </section>
+
   <!-- 热门推荐轮播（自动播放 + 圆点切换） -->
   <section class="si_hot_wrap">
     <div class="si_carousel" id="si_carousel">
@@ -230,6 +248,7 @@
         <a href="./login.html">登录</a>
         <a href="./register.html">注册</a>
         <a href="./profile.html">个人中心</a>
+        <a href="./favorites.html">我的收藏</a>
         <a href="./admin.html">后台管理</a>
       </div>
     </div>
@@ -238,7 +257,10 @@
 
   <div class="si_toast" id="si_toast" hidden></div>
 
+  <script src="js/vendor/echarts.min.js"></script>
   <script src="js/brand-icons.js"></script>
+  <script src="js/car-images.js"></script>
   <script src="js/index.js"></script>
+  <script src="js/index-extras.js"></script>
 </body>
 </html>

@@ -76,4 +76,47 @@ async function si_getBrands() {
   );
 }
 
-module.exports = { si_getCarList, si_getCarById, si_getBrands };
+// 浏览量 +1（Supabase 无原子自增，先读当前值再写回）
+async function si_incCarViews(si_id) {
+  const { data: si_row, error: si_err } = await si_supabase
+    .from('si_car')
+    .select('si_views')
+    .eq('si_id', si_id)
+    .maybeSingle();
+  if (si_err) throw new Error(si_err.message);
+  if (!si_row) return null;
+
+  const si_next = Number(si_row.si_views || 0) + 1;
+  const { error: si_updateErr } = await si_supabase
+    .from('si_car')
+    .update({ si_views: si_next })
+    .eq('si_id', si_id);
+  if (si_updateErr) throw new Error(si_updateErr.message);
+  return si_next;
+}
+
+// 价格区间分布统计（7 个区间，按价格升序）
+async function si_getPriceRanges() {
+  const { data, error } = await si_supabase.from('si_car').select('si_price');
+  if (error) throw new Error(error.message);
+
+  const si_ranges = [
+    { si_label: '5万以下', si_min: 0, si_max: 5 },
+    { si_label: '5-10万', si_min: 5, si_max: 10 },
+    { si_label: '10-15万', si_min: 10, si_max: 15 },
+    { si_label: '15-20万', si_min: 15, si_max: 20 },
+    { si_label: '20-25万', si_min: 20, si_max: 25 },
+    { si_label: '25-30万', si_min: 25, si_max: 30 },
+    { si_label: '30万以上', si_min: 30, si_max: Infinity },
+  ];
+
+  return si_ranges.map((si_range) => ({
+    si_label: si_range.si_label,
+    si_total: (data || []).filter((si_row) => {
+      const si_price = Number(si_row.si_price);
+      return si_price >= si_range.si_min && si_price < si_range.si_max;
+    }).length,
+  }));
+}
+
+module.exports = { si_getCarList, si_getCarById, si_getBrands, si_incCarViews, si_getPriceRanges };

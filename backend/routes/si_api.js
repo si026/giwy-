@@ -3,7 +3,7 @@
 
 const si_express = require('express');
 const si_router = si_express.Router();
-const { si_listCars, si_listBrands, si_carDetail } = require('../controllers/si_car_controller');
+const { si_listCars, si_listBrands, si_carDetail, si_carView, si_priceRanges } = require('../controllers/si_car_controller');
 const { si_testDb } = require('../controllers/si_db_controller');
 const { si_register, si_login, si_me, si_updateProfile } = require('../controllers/si_auth_controller');
 const { si_createOrder, si_myOrders } = require('../controllers/si_order_controller');
@@ -24,7 +24,9 @@ si_router.get('/health', (si_req, si_res) => {
 // 二手车车源（公共）
 si_router.get('/cars', si_listCars);
 si_router.get('/cars/brands', si_listBrands);
+si_router.get('/cars/price-ranges', si_priceRanges);
 si_router.get('/cars/:si_id', si_carDetail);
+si_router.post('/cars/:si_id/view', si_carView);
 
 // 数据库连接测试（调试用）
 si_router.post('/db/test', si_testDb);

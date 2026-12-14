@@ -133,7 +133,7 @@
           <div class="si_detail_item"><span>变速箱</span><b>${si_escape(si_car.si_transmission)}</b></div>
           <div class="si_detail_item"><span>能源类型</span><b>${si_escape(si_car.si_fuel)}</b></div>
           <div class="si_detail_item"><span>所在城市</span><b>${si_escape(si_car.si_city)}</b></div>
-          <div class="si_detail_item"><span>浏览热度</span><b>${si_car.si_views} 次</b></div>
+          <div class="si_detail_item"><span>浏览热度</span><b id="si_detail_views">${si_car.si_views} 次</b></div>
           <div class="si_detail_item"><span>上架时间</span><b>${String(si_car.si_published_at).slice(0, 10)}</b></div>
         </div>
 
@@ -170,17 +170,67 @@
 
     const si_fav = document.getElementById('si_detail_fav');
     if (si_fav) {
+      const si_favKey = 'si_fav_' + si_car.si_id;
+      // 收藏时保存车源快照，便于「我的收藏」页直接渲染
+      const si_snapshot = {
+        si_id: si_car.si_id,
+        si_title: si_car.si_title,
+        si_brand: si_car.si_brand,
+        si_model: si_car.si_model,
+        si_year: si_car.si_year,
+        si_price: si_car.si_price,
+        si_mileage: si_car.si_mileage,
+        si_city: si_car.si_city,
+        si_fuel: si_car.si_fuel,
+        si_time: Date.now(),
+      };
+
       si_fav.addEventListener('click', () => {
-        const si_key = 'si_fav_' + si_car.si_id;
-        const si_on = localStorage.getItem(si_key) === '1';
-        localStorage.setItem(si_key, si_on ? '0' : '1');
+        const si_on = !!localStorage.getItem(si_favKey);
+        if (si_on) {
+          localStorage.removeItem(si_favKey);
+        } else {
+          localStorage.setItem(si_favKey, JSON.stringify(si_snapshot));
+        }
         si_fav.textContent = si_on ? '收藏车源' : '已收藏';
-        si_toast(si_on ? '已取消收藏' : '已收藏该车源');
+        si_toast(si_on ? '已取消收藏' : '已收藏，可在「我的收藏」查看');
       });
-      if (localStorage.getItem('si_fav_' + si_car.si_id) === '1') si_fav.textContent = '已收藏';
+      if (localStorage.getItem(si_favKey)) si_fav.textContent = '已收藏';
     }
 
+    si_trackView(si_car);
     si_loadRelate(si_car);
+  }
+
+  // 浏览量 +1 并记录最近浏览（本机 localStorage 最多保留 8 条）
+  async function si_trackView(si_car) {
+    try {
+      const si_recent = JSON.parse(localStorage.getItem('si_recent') || '[]');
+      const si_filtered = si_recent.filter((si_item) => Number(si_item.si_id) !== Number(si_car.si_id));
+      si_filtered.unshift({
+        si_id: si_car.si_id,
+        si_title: si_car.si_title,
+        si_brand: si_car.si_brand,
+        si_price: si_car.si_price,
+        si_mileage: si_car.si_mileage,
+        si_city: si_car.si_city,
+      });
+      localStorage.setItem('si_recent', JSON.stringify(si_filtered.slice(0, 8)));
+    } catch (si_err) {
+      console.error('[最近浏览] 写入失败：', si_err.message);
+    }
+
+    try {
+      const si_res = await fetch('/api/cars/' + si_car.si_id + '/view', { method: 'POST' });
+      const si_json = await si_res.json();
+      console.log('[浏览量统计] 接口返回：', si_json);
+      if (si_json.code === 0 && si_json.data) {
+        const si_views = document.getElementById('si_detail_views');
+        if (si_views) si_views.textContent = si_json.data.si_views + ' 次';
+      }
+    } catch (si_err) {
+      console.error('[浏览量统计] 请求失败：', si_err.message);
+    }
   }
 
   // 同品牌推荐：优先同品牌，数量不足时用浏览热度补齐

@@ -39,6 +39,7 @@ frontend/                 前端页面
   login.html              登录（图形验证码）
   register.html           注册（正则校验 + 图形验证码）
   profile.html            个人中心（我的资料 / 我的订单 / 修改密码）
+  favorites.html          我的收藏（本地存储收藏的车源，可取消收藏）
   admin.html              后台仪表盘（ECharts 图表）
   admin-cars.html         后台-车源管理
   admin-users.html        后台-用户管理
@@ -97,6 +98,7 @@ node app.js
 | 小程序 | /mini.html | 小程序扫码入口与特点 |
 | 下载APP | /app.html | APP 下载与功能说明 |
 | AI 选车助手 | /ai.html | 基于站内车源的大模型选车对话 |
+| 我的收藏 | /favorites.html | 读取本地收藏的车源快照，可一键取消收藏 |
 | 后台仪表盘 | /admin.html | 统计卡 + 品牌柱状图 + 7 天趋势 + 状态环形图（ECharts） |
 | 后台-车源管理 | /admin-cars.html | 增删改查 + 搜索 + 分页 |
 | 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
@@ -111,6 +113,8 @@ node app.js
 | GET | /api/health | 健康检查 |
 | GET | /api/cars | 车源列表（si_brand、si_keyword、si_sort、si_fuel、si_price_min/max） |
 | GET | /api/cars/brands | 品牌统计 |
+| GET | /api/cars/price-ranges | 价格区间分布（首页图表） |
+| POST | /api/cars/:si_id/view | 车源浏览量 +1（详情页访问统计） |
 | GET | /api/cars/:si_id | 车源详情 |
 | POST | /api/auth/register | 注册 |
 | POST | /api/auth/login | 登录（返回 JWT） |
@@ -145,7 +149,7 @@ node app.js
 |---|---|---|
 | 轮播图 | 自动每 4 秒 + 圆点点击 | 首页热门推荐 |
 | 搜索过滤 | 输入回车 / 点击搜索 / 选择筛选 | 车源列表按关键词、品牌、价格、能源筛选 |
-| 本地存储 | 搜索提交 / 点击收藏后写入 localStorage | 保存最近 5 条搜索历史，点击可复用；车源详情页可收藏车源 |
+| 本地存储 | 搜索提交 / 点击收藏后写入 localStorage | 保存最近 5 条搜索历史，点击可复用；车源详情页可收藏车源；最近浏览最多 8 条，在首页「最近浏览」展示 |
 | 表单校验 | 表单提交时正则校验 | 登录、注册、卖车预约 |
 | 图形验证码 | 页面加载绘制，点击刷新 | 登录 / 注册防机器人 |
 | 验证码倒计时 | 点击「获取验证码」 | 卖车表单 60 秒倒计时 |
