@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-14 | 数据看板的订单趋势图呢（排查发现折线图容器与 canvas 正常，但 10 条订单创建时间都落在 12-01~12-07，超出「近 7 天」区间导致数据全为 0；通过 Supabase MCP 将订单时间分散到 12-08~12-14，趋势变为 1/2/1/2/1/2/1，SQL 同步到 si_database.md） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 直卖场也加入图片（direct.html 引入 js/car-images.js，车源卡片由品牌图标封面改为本地实拍图；浏览器验证 36 张卡片图片全部加载成功、无 404） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 使用课外技术或较深层次课内技术实现扩展效果（新增 PWA：manifest.webmanifest + sw.js 预缓存与 stale-while-revalidate 缓存策略 + offline.html 离线兜底 + js/si_pwa.js 注册与 beforeinstallprompt 一键安装；desktop.html 增加安装区块与图标；新增 js/si_idb.js，最近浏览改为 localStorage 与 IndexedDB 双写、首页优先读 IndexedDB 并自动清理仅留 20 条；生成 192/512 应用图标） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 这是完整的正确的项目报告替换（用桌面《高级网页设计I 三级项目报告2026-司雅博-24001011026.docx》替换交付物与项目根目录报告，含 21 张截图；旧版无图报告删除；用 Word 重新导出 11 页 PDF；重新打包源码 zip 并推送） | DeepSeek-V4.1-Flash |

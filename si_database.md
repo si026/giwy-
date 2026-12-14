@@ -244,3 +244,37 @@ where not exists (select 1 from public.si_car where si_title = '日产 天籁 20
 | 比亚迪 | 4 | 五菱 / 别克 / 吉利 / 奔驰 / 日产 | 各 2 |
 
 - 修改时间：2026-12-14
+
+---
+
+## 2026-12-14 调整订单创建时间（使近 7 天订单趋势图有数据）
+
+> 原 10 条订单创建时间集中在 2026-12-01 ~ 12-07，导致后台「近 7 天订单趋势」全为 0。现按真实业务节奏把 10 单分散到 12-08 ~ 12-14，趋势分布为 1/2/1/2/1/2/1。
+
+```sql
+update public.si_order as o set si_created_at = v.si_ts
+from (values
+  (1, '2026-12-08 02:20:00+00'::timestamptz),
+  (2, '2026-12-09 01:15:00+00'::timestamptz),
+  (3, '2026-12-09 08:40:00+00'::timestamptz),
+  (4, '2026-12-10 03:05:00+00'::timestamptz),
+  (5, '2026-12-11 06:30:00+00'::timestamptz),
+  (6, '2026-12-11 11:20:00+00'::timestamptz),
+  (7, '2026-12-12 02:00:00+00'::timestamptz),
+  (8, '2026-12-13 07:45:00+00'::timestamptz),
+  (9, '2026-12-13 12:10:00+00'::timestamptz),
+  (10, '2026-12-14 01:30:00+00'::timestamptz)
+) as v(si_id, si_ts)
+where o.si_id = v.si_id;
+```
+
+校验语句：
+
+```sql
+select si_created_at::date as si_day, count(*) as si_orders
+from public.si_order
+group by 1
+order by 1;
+```
+
+- 修改时间：2026-12-14
