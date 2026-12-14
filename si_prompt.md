@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-14 | 使用课外技术或较深层次课内技术实现扩展效果（新增 PWA：manifest.webmanifest + sw.js 预缓存与 stale-while-revalidate 缓存策略 + offline.html 离线兜底 + js/si_pwa.js 注册与 beforeinstallprompt 一键安装；desktop.html 增加安装区块与图标；新增 js/si_idb.js，最近浏览改为 localStorage 与 IndexedDB 双写、首页优先读 IndexedDB 并自动清理仅留 20 条；生成 192/512 应用图标） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 这是完整的正确的项目报告替换（用桌面《高级网页设计I 三级项目报告2026-司雅博-24001011026.docx》替换交付物与项目根目录报告，含 21 张截图；旧版无图报告删除；用 Word 重新导出 11 页 PDF；重新打包源码 zip 并推送） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 给我提交物（按附录 B 提交物清单生成交付文件：源码 zip 24001011026-司雅博.zip 排除 node_modules 与 .env、README 更名大写并补 GitHub 发布地址与数据量、prompt 文档改为四列含产出与修改共 28 条、interface/database 文档按学号姓名命名、Supabase 三表导出 JSON、报告 docx 命名为 24001011026-司雅博.docx；.gitignore 忽略交付物与本地工具缓存） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 好的，执行吧（全站自检：静态扫描 20 个页面无死链；浏览器逐页检查 15 个页面控制台与网络请求，均无报错与非 2xx；发现 AI 对话等待 18 秒无提示，补充「大模型思考中，约需 10–20 秒」提示与 60 秒 AbortController 超时；GitHub 推送失败定位为发送缓冲区问题，设置 http.postBuffer=524288000 后推送成功） | DeepSeek-V4.1-Flash |

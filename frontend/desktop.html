@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
-<!-- 页面：添加到桌面（浏览器安装指引） -->
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：添加到桌面（PWA 一键安装 + 浏览器安装指引） -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>添加到桌面 · 瓜子二手车</title>
   <link rel="stylesheet" href="css/subpage.css" />
+  <link rel="stylesheet" href="fonts/iconfont.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/si_app_icon_192.png" />
+  <meta name="theme-color" content="#00b25a" />
 </head>
 <body>
   <header class="si_cars_header">
@@ -27,6 +31,29 @@
     <section class="si_cars_hero">
       <h1>添加到桌面</h1>
       <p>把瓜子二手车放到桌面，下次打开更快一步</p>
+    </section>
+
+    <section class="si_block si_pwa_box">
+      <h2>一键安装（PWA）</h2>
+      <p class="si_pwa_desc">
+        本站已接入 <b>Web App Manifest + Service Worker</b>：安装后从桌面图标独立窗口启动，无需地址栏，
+        并能离线打开首页、车源列表等已缓存页面。
+      </p>
+
+      <div class="si_pwa_actions">
+        <button class="si_install_btn" type="button" data-si-install>
+          <i class="si_ifont si_icon_yingyong"></i> 一键安装到桌面
+        </button>
+        <span class="si_pwa_state" id="si_pwa_state">
+          若按钮无响应，说明当前浏览器不支持一键安装，请按下方步骤手动添加
+        </span>
+      </div>
+
+      <ul class="si_pwa_points">
+        <li><i class="si_ifont si_icon_dui"></i>独立窗口运行，无浏览器地址栏</li>
+        <li><i class="si_ifont si_icon_dui"></i>Service Worker 预缓存，断网可看已浏览页面</li>
+        <li><i class="si_ifont si_icon_dui"></i>支持快捷方式直达车源、收藏、AI 选车</li>
+      </ul>
     </section>
 
     <section class="si_block">
@@ -70,6 +97,7 @@
     瓜子二手车（模仿）· 司雅博 24001011026 · 页面为课程练习作品
   </footer>
 
+  <script src="js/si_pwa.js"></script>
   <script src="js/subpage.js"></script>
 </body>
 </html>

@@ -83,7 +83,7 @@ node app.js
 
 3. 浏览器访问 <http://localhost:1026>
 
-## 前台页面（16 页 + 后台 4 页）
+## 前台页面（17 页 + 后台 4 页）
 
 | 页面 | 地址 | 说明 |
 |---|---|---|
@@ -103,6 +103,7 @@ node app.js
 | 下载APP | /app.html | APP 下载与功能说明 |
 | AI 选车助手 | /ai.html | 基于站内车源的大模型选车对话 |
 | 我的收藏 | /favorites.html | 读取本地收藏的车源快照，可一键取消收藏 |
+| 离线提示 | /offline.html | PWA 断网兜底页，可重新加载或返回首页 |
 | 后台仪表盘 | /admin.html | 统计卡 + 品牌柱状图 + 7 天趋势 + 状态环形图（ECharts） |
 | 后台-车源管理 | /admin-cars.html | 增删改查 + 搜索 + 分页 |
 | 后台-用户管理 | /admin-users.html | 增删改查 + 搜索 + 分页 |
@@ -147,7 +148,7 @@ node app.js
 - 还原范围：顶部工具栏、主导航、首屏绿色标语、买车/卖车双卡片、页脚信息
 - 原创部分：车源列表、详情页、卖车流程页、常见问题、关于我们、登录/注册/个人中心、后台管理系统与仪表盘
 
-## JavaScript 效果清单（9 个，覆盖 7 种）
+## JavaScript 效果清单（11 个，覆盖 8 种）
 
 | 效果 | 触发方式 | 用途 |
 |---|---|---|
@@ -159,6 +160,20 @@ node app.js
 | 验证码倒计时 | 点击「获取验证码」 | 卖车表单 60 秒倒计时 |
 | 滚动监听 | window scroll + IntersectionObserver | 返回顶部按钮显隐、卡片渐显 |
 | 分页 / 弹窗 | 点击页码、新增、编辑 | 后台三实体列表管理 |
+| PWA 安装引导 | beforeinstallprompt + 一键安装按钮 | 添加到桌面 / 独立窗口启动 |
+| IndexedDB 足迹 | 详情页访问后写入 si_recent 仓库 | 最近浏览优先读 IndexedDB，自动只留 20 条 |
+
+## 扩展技术：PWA 离线缓存（课外技术）
+
+| 技术点 | 实现文件 | 说明 |
+|---|---|---|
+| Web App Manifest | `manifest.webmanifest` | 应用名、图标（192/512）、主题色、独立窗口、快捷方式（车源/收藏/AI） |
+| Service Worker | `sw.js` | 安装时预缓存 22 个核心资源；页面导航走「网络优先 + 离线回退」；静态资源走 stale-while-revalidate；`/api/` 请求不缓存 |
+| 离线兜底页 | `offline.html` | 断网且无缓存时展示，可一键重试 |
+| 安装引导 | `js/si_pwa.js` | 注册 SW、监听 `beforeinstallprompt`、绑定一键安装按钮、检测 standalone 运行模式 |
+| IndexedDB | `js/si_idb.js` | 数据库 `si_guazi_db`，对象仓库 `si_recent`，供最近浏览足迹使用，自动清理仅留 20 条 |
+
+自测方式：Chrome 打开 http://localhost:1026/desktop.html 点「一键安装到桌面」；或 DevTools → Application → Service Workers 勾选 Offline 后刷新，应看到离线页或缓存页面。
 
 ## 动画清单（3 处，覆盖 3 种）
 

@@ -6,6 +6,10 @@ node_modules/
 # 图片与截图（报告截图、临时图片一律不入库；docs/ 下的参考图已跟踪，不受影响）
 *.png
 
+# PWA 应用图标需要随代码入库
+!frontend/images/si_app_icon_192.png
+!frontend/images/si_app_icon_512.png
+
 # 课程提交物（zip / PDF / 导出文件不入库）
 交付物/
 

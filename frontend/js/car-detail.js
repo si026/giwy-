@@ -202,22 +202,33 @@
     si_loadRelate(si_car);
   }
 
-  // 浏览量 +1 并记录最近浏览（本机 localStorage 最多保留 8 条）
+  // 浏览量 +1 并记录最近浏览（localStorage + IndexedDB 双写，IndexedDB 最多保留 20 条）
   async function si_trackView(si_car) {
+    const si_record = {
+      si_id: si_car.si_id,
+      si_title: si_car.si_title,
+      si_brand: si_car.si_brand,
+      si_price: si_car.si_price,
+      si_mileage: si_car.si_mileage,
+      si_city: si_car.si_city,
+      si_time: Date.now(),
+    };
+
     try {
       const si_recent = JSON.parse(localStorage.getItem('si_recent') || '[]');
       const si_filtered = si_recent.filter((si_item) => Number(si_item.si_id) !== Number(si_car.si_id));
-      si_filtered.unshift({
-        si_id: si_car.si_id,
-        si_title: si_car.si_title,
-        si_brand: si_car.si_brand,
-        si_price: si_car.si_price,
-        si_mileage: si_car.si_mileage,
-        si_city: si_car.si_city,
-      });
+      si_filtered.unshift(si_record);
       localStorage.setItem('si_recent', JSON.stringify(si_filtered.slice(0, 8)));
     } catch (si_err) {
       console.error('[最近浏览] 写入失败：', si_err.message);
+    }
+
+    // IndexedDB 写入（容量更大，作为主要足迹存储）
+    if (window.si_idb) {
+      window.si_idb
+        .si_put('si_recent', si_record)
+        .then(() => window.si_idb.si_trim('si_recent', 20))
+        .catch((si_err) => console.error('[最近浏览] IndexedDB 写入失败：', si_err.message));
     }
 
     try {

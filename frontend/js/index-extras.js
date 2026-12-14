@@ -80,17 +80,22 @@
     }
   }
 
-  // ---------- 最近浏览 ----------
-  function si_renderRecent() {
+  // ---------- 最近浏览（优先读 IndexedDB，回退 localStorage） ----------
+  async function si_renderRecent() {
     const si_wrap = document.getElementById('si_recent');
     const si_listBox = document.getElementById('si_recent_list');
     if (!si_wrap || !si_listBox) return;
 
     let si_list = [];
-    try {
-      si_list = JSON.parse(localStorage.getItem('si_recent') || '[]');
-    } catch (si_err) {
-      console.error('[最近浏览] 读取失败：', si_err.message);
+    if (window.si_idb) {
+      si_list = await window.si_idb.si_all('si_recent', 5);
+    }
+    if (!si_list.length) {
+      try {
+        si_list = JSON.parse(localStorage.getItem('si_recent') || '[]');
+      } catch (si_err) {
+        console.error('[最近浏览] 读取失败：', si_err.message);
+      }
     }
 
     if (!si_list.length) {

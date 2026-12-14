@@ -1,0 +1,44 @@
+{
+  "name": "瓜子二手车（模仿）· 司雅博 24001011026",
+  "short_name": "瓜子二手车",
+  "description": "高级网页设计 I 三级项目：瓜子二手车模仿站，支持车源筛选、详情、收藏与 AI 选车助手",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#00b25a",
+  "categories": ["shopping", "business"],
+  "icons": [
+    {
+      "src": "./images/si_app_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/si_app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "浏览车源",
+      "url": "./cars.html",
+      "description": "查看全部在售车源"
+    },
+    {
+      "name": "我的收藏",
+      "url": "./favorites.html",
+      "description": "查看收藏的车源"
+    },
+    {
+      "name": "AI 选车",
+      "url": "./ai.html",
+      "description": "让 AI 帮你挑车"
+    }
+  ]
+}

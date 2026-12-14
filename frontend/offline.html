@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 页面：离线提示页（Service Worker 缓存兜底，断网时展示） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>网络已断开 · 瓜子二手车</title>
+  <link rel="stylesheet" href="fonts/iconfont.css" />
+  <style>
+    :root { --si_green: #00b25a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background: linear-gradient(160deg, #f2fbf6, #ffffff 60%);
+      color: #1d2b24;
+      padding: 24px;
+    }
+    .si_offline_card {
+      max-width: 460px;
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      padding: 38px 30px 30px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(16, 70, 42, 0.1);
+    }
+    .si_offline_icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eafaf1;
+      color: var(--si_green);
+      font-size: 38px;
+    }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { color: #6b7a86; font-size: 13.5px; line-height: 1.8; margin: 0 0 8px; }
+    .si_offline_tip {
+      margin: 18px 0 22px;
+      padding: 12px 14px;
+      background: #f6faf8;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #55705f;
+      text-align: left;
+    }
+    .si_offline_btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button, a.si_link_btn {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .si_primary { background: var(--si_green); color: #fff; }
+    .si_primary:hover { background: #009c4e; }
+    .si_ghost { background: #eef4f1; color: #2b4a3a; }
+    .si_ghost:hover { background: #e2ece7; }
+  </style>
+</head>
+<body>
+  <div class="si_offline_card">
+    <div class="si_offline_icon"><i class="si_ifont si_icon_che"></i></div>
+    <h1>当前处于离线状态</h1>
+    <p>已为你启用离线缓存，之前浏览过的页面仍可打开。</p>
+    <div class="si_offline_tip">
+      提示：车源数据来自在线接口，恢复网络后刷新即可看到最新车源；已缓存的静态页面（首页、车源列表外壳）可正常打开。
+    </div>
+    <div class="si_offline_btns">
+      <button class="si_primary" onclick="location.reload()">重新加载</button>
+      <a class="si_link_btn si_ghost" href="./index.html">返回首页</a>
+    </div>
+  </div>
+</body>
+</html>
