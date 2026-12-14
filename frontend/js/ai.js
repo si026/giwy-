@@ -61,7 +61,7 @@
     const si_wrap = document.createElement('div');
     si_wrap.className = 'si_ai_row';
     si_wrap.id = 'si_ai_typing';
-    si_wrap.innerHTML = '<div class="si_ai_avatar">AI</div><div class="si_ai_bubble"><span class="si_ai_typing"><i></i><i></i><i></i></span></div>';
+    si_wrap.innerHTML = '<div class="si_ai_avatar">AI</div><div class="si_ai_bubble"><span class="si_ai_typing"><i></i><i></i><i></i><em>大模型思考中，约需 10–20 秒</em></span></div>';
     si_box.appendChild(si_wrap);
     si_scroll();
   }
@@ -80,11 +80,16 @@
     si_showTyping();
 
     try {
+      // 大模型生成较慢，设置 60 秒超时避免请求无限挂起
+      const si_ctrl = new AbortController();
+      const si_timer = setTimeout(() => si_ctrl.abort(), 60000);
       const si_res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ si_messages: si_history.slice(-10) }),
+        signal: si_ctrl.signal,
       });
+      clearTimeout(si_timer);
       const si_json = await si_res.json();
       console.log('[AI 选车]', si_json);
 
