@@ -1,7 +1,7 @@
 /* 姓名：司雅博 | 学号：24001011026 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash */
 /* 页面：Service Worker（PWA 离线缓存：核心资源预缓存 + 静态资源 stale-while-revalidate + 接口不缓存） */
 
-const SI_CACHE = 'si_guazi_cache_v1';
+const SI_CACHE = 'si_guazi_cache_v2';
 const SI_OFFLINE_PAGE = './offline.html';
 
 // 首次安装时预缓存的核心资源（任一失败不影响其余）
@@ -67,7 +67,7 @@ self.addEventListener('fetch', (si_event) => {
   if (si_url.pathname.indexOf('/api/') === 0) {
     si_event.respondWith(
       fetch(si_req).catch(() =>
-        new Response(JSON.stringify({ code: 1, msg: '当前处于离线状态，接口暂不可用', data: null }), {
+        new Response(JSON.stringify({ code: 1, msg: '后端服务未连接：请确认已运行 node app.js（端口 1026）', data: null }), {
           status: 503,
           headers: { 'Content-Type': 'application/json; charset=utf-8' }
         })
