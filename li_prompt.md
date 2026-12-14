@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-14 | 帮我用 MCP 直接写入数据（通过 Supabase MCP 再插入 12 条 si_car 车源：大众迈腾、丰田汉兰达、本田XR-V、比亚迪唐DM-i、特斯拉Model 3、宝马X3、奥迪A6L、五菱星光、别克昂科威、吉利帝豪、奔驰GLC、日产天籁；车源总数由 24 条增至 36 条，品牌分布 5/4/4/4/3/3/3/2/2/2/2/2，SQL 同步追加到 li_database.md） | DeepSeek-V4.1-Flash |
 | 2026-12-10 | 首页车的级别也用图片（首页「级别」三厢车/两厢车/SUV/MPV/旅行车改用本地 iconfont 图标 si_icon_sanxiangche/liangxiangche/suv/shangwuche/lvxingche，删除原 CSS 绘制的小车图标） | DeepSeek-V4.1-Flash |
 | 2026-12-10 | 帮我用 MCP 直接写入数据（通过 Supabase MCP 执行 12 条 si_car 车源 INSERT，品牌分布变为大众4/丰田3/本田3/比亚迪3/奥迪2/宝马2/特斯拉2/五菱1/别克1/吉利1/奔驰1/日产1，SQL 同步追加到 li_database.md） | DeepSeek-V4.1-Flash |
 | 2026-12-10 | 这个页面品牌车辆数量完善一下（后台仪表盘「各品牌车源数量」由竖向柱状图改为横向条形图：按车源数降序排列、条形尾部标注「N 台」、tooltip 显示占比、绿色渐变圆角与背景轨道） | DeepSeek-V4.1-Flash |

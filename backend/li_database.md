@@ -180,3 +180,67 @@ where not exists (select 1 from public.si_car where si_title = '奥迪 Q5L 2020�
 ```
 
 - 修改时间：2026-12-10
+
+---
+
+## 2026-12-14 追加 12 条车源（通过 Supabase MCP 直接写入，车源总数 36 条）
+
+```sql
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '大众 迈腾 2021款 330TSI DSG豪华型','大众','迈腾 330TSI DSG豪华型',2021,17.80,3.60,'沈阳','自动','汽油','商务家轿，一手车，保养记录完整，无重大事故，支持第三方检测。',1180, now() - interval '7 day'
+where not exists (select 1 from public.si_car where si_title = '大众 迈腾 2021款 330TSI DSG豪华型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '丰田 汉兰达 2021款 2.0T 四驱豪华版','丰田','汉兰达 2.0T 四驱豪华版',2021,26.50,4.20,'大连','自动','汽油','七座大空间 SUV，四驱版本，车况稳定，手续齐全。',2050, now() - interval '8 day'
+where not exists (select 1 from public.si_car where si_title = '丰田 汉兰达 2021款 2.0T 四驱豪华版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '本田 XR-V 2021款 220TURBO CVT豪华版','本田','XR-V 220TURBO CVT豪华版',2021,11.60,3.10,'盘锦','自动','汽油','小型 SUV，城市通勤省油，原厂漆面占比高。',980, now() - interval '9 day'
+where not exists (select 1 from public.si_car where si_title = '本田 XR-V 2021款 220TURBO CVT豪华版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '比亚迪 唐DM-i 2022款 112KM 尊贵型','比亚迪','唐DM-i 112KM 尊贵型',2022,20.30,2.40,'沈阳','自动','插电混动','准新车，电池健康度 95%，随车附赠充电枪。',2160, now() - interval '10 day'
+where not exists (select 1 from public.si_car where si_title = '比亚迪 唐DM-i 2022款 112KM 尊贵型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '特斯拉 Model 3 2022款 后轮驱动版','特斯拉','Model 3 后轮驱动版',2022,21.90,1.80,'大连','自动','纯电动','准新车，支持超充，电池健康度 97%，无结构性损伤。',2980, now() - interval '11 day'
+where not exists (select 1 from public.si_car where si_title = '特斯拉 Model 3 2022款 后轮驱动版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '宝马 X3 2021款 xDrive25i M运动套装','宝马','X3 xDrive25i M运动套装',2021,31.50,3.30,'沈阳','自动','汽油','豪华中型 SUV，M 运动套装，授权店保养记录完整。',2470, now() - interval '12 day'
+where not exists (select 1 from public.si_car where si_title = '宝马 X3 2021款 xDrive25i M运动套装');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '奥迪 A6L 2020款 40 TFSI 豪华雅致型','奥迪','A6L 40 TFSI 豪华雅致型',2020,29.80,5.10,'大连','自动','汽油','商务行政轿车，内饰整洁，无事故记录，可当天过户。',1930, now() - interval '13 day'
+where not exists (select 1 from public.si_car where si_title = '奥迪 A6L 2020款 40 TFSI 豪华雅致型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '五菱 星光 2024款 510KM 进阶版','五菱','星光 510KM 进阶版',2024,8.90,0.90,'盘锦','自动','纯电动','准新车，续航 510 公里，原厂质保内，适合家用代步。',1250, now() - interval '14 day'
+where not exists (select 1 from public.si_car where si_title = '五菱 星光 2024款 510KM 进阶版');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '别克 昂科威 2020款 20T 两驱豪华型','别克','昂科威 20T 两驱豪华型',2020,13.20,4.80,'营口','自动','汽油','中型 SUV，空间宽敞，保养记录可查，支持异地过户。',1120, now() - interval '15 day'
+where not exists (select 1 from public.si_car where si_title = '别克 昂科威 2020款 20T 两驱豪华型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '吉利 帝豪 2021款 第4代 1.5L CVT尊贵型','吉利','帝豪 第4代 1.5L CVT尊贵型',2021,6.80,2.70,'盘锦','自动','汽油','家用紧凑型轿车，油耗低，无泡水无火烧。',860, now() - interval '16 day'
+where not exists (select 1 from public.si_car where si_title = '吉利 帝豪 2021款 第4代 1.5L CVT尊贵型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '奔驰 GLC 2021款 GLC 260 L 4MATIC 动感型','奔驰','GLC 260 L 4MATIC 动感型',2021,33.60,3.90,'沈阳','自动','汽油','豪华 SUV，四驱版本，内饰保养良好，手续齐全。',2680, now() - interval '17 day'
+where not exists (select 1 from public.si_car where si_title = '奔驰 GLC 2021款 GLC 260 L 4MATIC 动感型');
+
+insert into public.si_car (si_title, si_brand, si_model, si_year, si_price, si_mileage, si_city, si_transmission, si_fuel, si_desc, si_views, si_published_at)
+select '日产 天籁 2021款 2.0L XL 舒适版','日产','天籁 2.0L XL 舒适版',2021,14.50,3.50,'锦州','自动','汽油','中型轿车，座椅舒适，个人一手车，保养齐全。',1340, now() - interval '18 day'
+where not exists (select 1 from public.si_car where si_title = '日产 天籁 2021款 2.0L XL 舒适版');
+```
+
+写入后校验（车源总数 36 条，品牌分布）：
+| 品牌 | 数量 | 品牌 | 数量 |
+|---|---|---|---|
+| 大众 | 5 | 奥迪 | 3 |
+| 丰田 | 4 | 宝马 | 3 |
+| 本田 | 4 | 特斯拉 | 3 |
+| 比亚迪 | 4 | 五菱 / 别克 / 吉利 / 奔驰 / 日产 | 各 2 |
+
+- 修改时间：2026-12-14
