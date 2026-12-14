@@ -135,9 +135,13 @@
           const si_altClass = ['', 'si_alt1', 'si_alt2', 'si_alt3'][si_car.si_id % 4];
           const si_iconCls = (window.si_brandIconClass && window.si_brandIconClass(si_car.si_brand)) || 'si_icon_che';
           const si_logo = `<i class="si_ifont ${si_iconCls} si_car_cover_logo"></i>`;
+          const si_img = (window.si_carImage && window.si_carImage(si_car)) || '';
+          const si_cover = si_img
+            ? `<div class="si_car_cover si_has_photo"><img src="${si_img}" alt="${si_escape(si_car.si_title)}" loading="lazy" /></div>`
+            : `<div class="si_car_cover ${si_altClass}">${si_logo}<span>${si_escape(si_car.si_brand)}</span></div>`;
           return `
             <a class="si_car_card" href="./car-detail.html?si_id=${si_car.si_id}">
-              <div class="si_car_cover ${si_altClass}">${si_logo}<span>${si_escape(si_car.si_brand)}</span></div>
+              ${si_cover}
               <div class="si_car_body">
                 <div class="si_car_title">${si_escape(si_car.si_title)}</div>
                 <div class="si_car_meta">

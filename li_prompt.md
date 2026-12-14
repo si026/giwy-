@@ -2,6 +2,7 @@
 
 | 时间 | 提示词 | 大模型 |
 |---|---|---|
+| 2026-12-14 | 点开卡片之后有更多的信息，完善一下 `C:\Users\user\Desktop\车图片` 加入图片（5 张实拍图复制到 frontend/images/cars 并按 si_ 前缀命名，新增 js/car-images.js 做车型到图片映射；车源详情页改为「实拍图 + 价格/首付月供/预约看车/收藏 + 车辆档案 + 车况描述 + 12 项检测 + 购车流程 4 步 + 同品牌推荐」；车源列表卡片有实拍图的车型改用照片封面；修正详情页「MySQL」说明为 Supabase） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 继续优化页面（窄屏适配：首页 ≤620px 顶部工具条改为两行、城市隐藏、搜索框独占一行、首屏字号与吉祥物收敛；子页面 logo 不再竖排换行、导航横向滚动；logo 与城市设置 white-space: nowrap） | DeepSeek-V4.1-Flash |
 | 2026-12-14 | 帮我用 MCP 直接写入数据（通过 Supabase MCP 再插入 12 条 si_car 车源：大众迈腾、丰田汉兰达、本田XR-V、比亚迪唐DM-i、特斯拉Model 3、宝马X3、奥迪A6L、五菱星光、别克昂科威、吉利帝豪、奔驰GLC、日产天籁；车源总数由 24 条增至 36 条，品牌分布 5/4/4/4/3/3/3/2/2/2/2/2，SQL 同步追加到 li_database.md） | DeepSeek-V4.1-Flash |
 | 2026-12-10 | 首页车的级别也用图片（首页「级别」三厢车/两厢车/SUV/MPV/旅行车改用本地 iconfont 图标 si_icon_sanxiangche/liangxiangche/suv/shangwuche/lvxingche，删除原 CSS 绘制的小车图标） | DeepSeek-V4.1-Flash |

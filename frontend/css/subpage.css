@@ -266,7 +266,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ================= 详情 ================= */
-.si_detail_main { max-width: 880px; margin: 0 auto; padding: 26px 18px 46px; }
+.si_detail_main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 46px; }
 
 .si_detail_back {
   display: inline-block;
@@ -336,6 +336,136 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .si_detail_error { text-align: center; padding: 56px 20px; color: #c0392b; font-size: 14px; }
+
+/* ================= 车源详情：图片与购车信息 ================= */
+.si_detail_top { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+
+.si_detail_photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #00b25a, #007c3e);
+}
+
+.si_detail_photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.si_detail_photo_ph { font-size: 92px; color: rgba(255, 255, 255, 0.92); }
+
+.si_detail_photo_tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 32, 24, 0.6);
+  color: #fff;
+  font-size: 12px;
+}
+
+.si_detail_photo_hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(16, 32, 24, 0.45);
+  color: #fff;
+  font-size: 11.5px;
+}
+
+.si_detail_buy h1 { font-size: 22px; line-height: 1.45; margin-bottom: 8px; }
+
+.si_detail_sub { font-size: 13px; color: var(--si_text2); line-height: 1.8; margin-bottom: 14px; }
+
+.si_detail_price_row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+.si_detail_oldprice { font-size: 12.5px; color: var(--si_text3); text-decoration: line-through; }
+
+.si_detail_finance { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+
+.si_detail_finance span {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #157a4a;
+  background: #f1faf5;
+  border: 1px solid #d6f0e2;
+}
+
+.si_detail_actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.si_btn_line {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--si_green);
+  background: #fff;
+  color: var(--si_green);
+  font-size: 14px;
+  transition: 0.18s;
+}
+
+.si_btn_line:hover { background: var(--si_green_light); }
+
+.si_detail_safe { margin-top: 14px; font-size: 12px; color: var(--si_text3); line-height: 1.9; }
+
+.si_detail_h2 { font-size: 16px; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+
+.si_detail_h2::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--si_green); }
+
+.si_detail_checks { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.si_detail_check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f8faf9;
+  border: 1px solid #eef1f0;
+  font-size: 13px;
+  color: var(--si_text2);
+}
+
+.si_detail_check i { color: var(--si_green); font-size: 13px; }
+
+.si_detail_steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+.si_detail_step {
+  padding: 14px;
+  border-radius: 10px;
+  background: #f8faf9;
+  border: 1px solid #eef1f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.si_detail_step b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--si_green);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.si_detail_step strong { font-size: 13.5px; }
+
+.si_detail_step span { font-size: 12px; color: var(--si_text2); line-height: 1.7; }
+
+.si_detail_relate { margin-top: 22px; }
+
+.si_detail_relate_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* 车源卡片实拍封面 */
+.si_car_cover.si_has_photo { padding: 0; background: #eef1f3; }
+
+.si_car_cover.si_has_photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ================= 通用卡片/标题 ================= */
 .si_block { background: #fff; border: 1px solid var(--si_border); border-radius: 12px; padding: 22px 24px; box-shadow: var(--si_shadow); margin-bottom: 18px; }
@@ -568,6 +698,10 @@ button { font-family: inherit; cursor: pointer; }
   .si_steps { grid-template-columns: repeat(2, 1fr); }
   .si_about_grid { grid-template-columns: repeat(2, 1fr); }
   .si_detail_grid { grid-template-columns: repeat(2, 1fr); }
+  .si_detail_top { grid-template-columns: 1fr; }
+  .si_detail_checks { grid-template-columns: repeat(2, 1fr); }
+  .si_detail_steps { grid-template-columns: repeat(2, 1fr); }
+  .si_detail_relate_grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 620px) {
@@ -580,4 +714,7 @@ button { font-family: inherit; cursor: pointer; }
   .si_cars_nav a { padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
   .si_detail_head { flex-direction: column; }
   .si_detail_grid, .si_about_grid, .si_steps { grid-template-columns: 1fr; }
+  .si_detail_checks, .si_detail_relate_grid { grid-template-columns: 1fr; }
+  .si_detail_buy h1 { font-size: 19px; }
+  .si_detail_price { font-size: 24px; }
 }
