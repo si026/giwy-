@@ -4,13 +4,17 @@
 
 高级网页设计 I · 三级项目（自选 · 模仿类，模仿瓜子二手车官网）
 
+**发布地址（GitHub 公开仓库）**：https://github.com/si026/giwy- （分支 master）
+
+**本地访问地址**：http://localhost:1026/index.html
+
 ## 项目简介
 
 前后端分离的二手车交易平台（模仿站）：
 
 - 前端：原生 HTML / CSS / JavaScript（零框架），`frontend/` 目录，首页含 Canvas 粒子动画 + 自动轮播
 - 后端：Node.js + Express，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口固定 **1026**，并以 `express.static` 托管 `frontend/`
-- 数据库：Supabase（PostgreSQL），三张表 `si_car`（12 条车源）、`si_user`（8 个账号）、`si_order`（10 条订单）；后端通过 `@supabase/supabase-js` 访问
+- 数据库：Supabase（PostgreSQL），三张表 `si_car`（36 条车源）、`si_user`（8 个账号）、`si_order`（10 条订单）；后端通过 `@supabase/supabase-js` 访问
 - 登录鉴权：scrypt 密码加密 + JWT（7 天有效），token 存 localStorage，未登录访问后台自动跳转登录页
 
 ## 测试账号
@@ -79,7 +83,7 @@ node app.js
 
 3. 浏览器访问 <http://localhost:1026>
 
-## 前台页面（8 页 + 后台 4 页）
+## 前台页面（16 页 + 后台 4 页）
 
 | 页面 | 地址 | 说明 |
 |---|---|---|
@@ -143,7 +147,7 @@ node app.js
 - 还原范围：顶部工具栏、主导航、首屏绿色标语、买车/卖车双卡片、页脚信息
 - 原创部分：车源列表、详情页、卖车流程页、常见问题、关于我们、登录/注册/个人中心、后台管理系统与仪表盘
 
-## JavaScript 效果清单（8 个，覆盖 6 种）
+## JavaScript 效果清单（9 个，覆盖 7 种）
 
 | 效果 | 触发方式 | 用途 |
 |---|---|---|
