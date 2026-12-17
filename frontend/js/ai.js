@@ -80,9 +80,9 @@
     si_showTyping();
 
     try {
-      // 大模型生成较慢，设置 60 秒超时避免请求无限挂起
+      // 大模型生成较慢，设置 160 秒超时避免请求无限挂起（服务端单次 70 秒，失败重试一次）
       const si_ctrl = new AbortController();
-      const si_timer = setTimeout(() => si_ctrl.abort(), 60000);
+      const si_timer = setTimeout(() => si_ctrl.abort(), 160000);
       const si_res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
