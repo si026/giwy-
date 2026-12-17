@@ -11,6 +11,71 @@ function si_buildCarContext(si_cars) {
     .join('\n');
 }
 
+// 从车源标题中提取车型关键词（去掉品牌、年款与配置段）
+function si_titleKey(si_title) {
+  const si_parts = String(si_title || '')
+    .split(/\s+/)
+    .filter((si_p) => si_p && si_p.indexOf('款') === -1);
+  if (si_parts.length < 2) return '';
+  if (si_parts.length > 2 && /^(model|series)$/i.test(si_parts[1])) {
+    return si_parts[1] + ' ' + si_parts[2];
+  }
+  return si_parts[1];
+}
+
+// 根据 AI 回复文本（兜底用用户提问的预算）从真实车源中挑出可点击的推荐车辆
+function si_pickCars(si_cars, si_reply, si_question) {
+  const si_text = String(si_reply || '').toLowerCase();
+  const si_hits = [];
+  si_cars.forEach((si_c) => {
+    const si_key = si_titleKey(si_c.si_title).toLowerCase();
+    if (!si_key) return;
+    const si_pos = si_text.indexOf(si_key);
+    if (si_pos > -1) si_hits.push({ si_car: si_c, si_pos: si_pos });
+  });
+  si_hits.sort((si_a, si_b) => si_a.si_pos - si_b.si_pos);
+
+  // 按车型去重，保持 AI 回答中出现的先后顺序
+  const si_picked = [];
+  const si_seen = {};
+  si_hits.forEach((si_item) => {
+    const si_model = si_titleKey(si_item.si_car.si_title);
+    if (si_seen[si_model]) return;
+    si_seen[si_model] = true;
+    si_picked.push(si_item.si_car);
+  });
+
+  // 回复未提到具体车型时，按用户提问中的预算区间筛选
+  if (!si_picked.length) {
+    const si_q = String(si_question || '');
+    const si_range = si_q.match(/(\d+(?:\.\d+)?)\s*[-~到至]\s*(\d+(?:\.\d+)?)\s*万/);
+    const si_single = si_q.match(/(\d+(?:\.\d+)?)\s*万/);
+    let si_min = 0;
+    let si_max = 999;
+    if (si_range) {
+      si_min = Number(si_range[1]) * 0.85;
+      si_max = Number(si_range[2]) * 1.2;
+    } else if (si_single) {
+      si_min = Number(si_single[1]) * 0.6;
+      si_max = Number(si_single[1]) * 1.4;
+    }
+    si_cars
+      .filter((si_c) => Number(si_c.si_price) >= si_min && Number(si_c.si_price) <= si_max)
+      .sort((si_a, si_b) => Number(si_b.si_views || 0) - Number(si_a.si_views || 0))
+      .slice(0, 3)
+      .forEach((si_c) => si_picked.push(si_c));
+  }
+
+  return si_picked.slice(0, 4).map((si_c) => ({
+    si_id: si_c.si_id,
+    si_title: si_c.si_title,
+    si_brand: si_c.si_brand,
+    si_price: si_c.si_price,
+    si_mileage: si_c.si_mileage,
+    si_city: si_c.si_city,
+  }));
+}
+
 // POST /api/ai/chat
 async function si_aiChat(si_req, si_res) {
   try {
@@ -38,7 +103,10 @@ async function si_aiChat(si_req, si_res) {
     ].join('\n');
 
     const si_reply = await si_callLLM([{ role: 'system', content: si_system }, ...si_clean]);
-    si_res.json({ code: 0, msg: '生成成功', data: { si_reply } });
+    // 从真实车源中挑出 AI 提到的车辆，前端渲染为可点击卡片
+    const si_lastQuestion = si_clean[si_clean.length - 1].content;
+    const si_relatedCars = si_pickCars(si_cars, si_reply, si_lastQuestion);
+    si_res.json({ code: 0, msg: '生成成功', data: { si_reply: si_reply, si_cars: si_relatedCars } });
   } catch (si_err) {
     console.error('[AI 选车]', si_err.message);
     si_res.json({ code: 1, msg: 'AI 助手暂时不可用：' + si_err.message, data: null });

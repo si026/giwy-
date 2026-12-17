@@ -134,7 +134,55 @@
 
 .si_ai_note { text-align: center; font-size: 11.5px; color: var(--si_text3); margin-top: 12px; }
 
+/* AI 推荐车源卡片：数据来自数据库，点击进入车源详情 */
+.si_ai_cars { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3e8ee; }
+.si_ai_cars_tip { font-size: 11.5px; color: var(--si_text3); margin-bottom: 8px; }
+.si_ai_car {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #e3e8ee;
+  border-radius: 8px;
+  background: #fbfcfd;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.si_ai_car:last-child { margin-bottom: 0; }
+.si_ai_car:hover {
+  border-color: var(--si_green);
+  box-shadow: 0 4px 12px rgba(0, 178, 90, 0.12);
+  transform: translateY(-1px);
+}
+.si_ai_car_thumb {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 52px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00b25a, #0a8f49);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.si_ai_car_thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.si_ai_car_fallback { color: #fff; font-size: 13px; font-weight: 700; }
+.si_ai_car_info { flex: 1 1 auto; min-width: 0; }
+.si_ai_car_info b {
+  display: block;
+  font-size: 13px;
+  color: var(--si_text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si_ai_car_info em { display: block; font-style: normal; font-size: 12px; color: var(--si_text3); margin-top: 3px; }
+.si_ai_car_go { flex: 0 0 auto; font-size: 12px; color: var(--si_green); }
+
 @media (max-width: 640px) {
   .si_ai_msgs { height: 380px; padding: 14px; }
   .si_ai_bubble { max-width: 82%; }
+  .si_ai_car_thumb { flex-basis: 64px; width: 64px; height: 46px; }
 }

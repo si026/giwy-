@@ -38,18 +38,41 @@
     return si_escape(si_text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   }
 
-  function si_row(si_role, si_text, si_isErr) {
+  // AI 推荐的车源卡片（来自数据库，点击进入详情页）
+  function si_carCards(si_cars) {
+    if (!Array.isArray(si_cars) || !si_cars.length) return '';
+    const si_items = si_cars
+      .map((si_c) => {
+        const si_img = window.si_carImage ? window.si_carImage(si_c) : '';
+        const si_thumb = si_img
+          ? `<img src="${si_img}" alt="${si_escape(si_c.si_title)}" loading="lazy" />`
+          : `<span class="si_ai_car_fallback">${si_escape(String(si_c.si_brand || '车源').slice(0, 2))}</span>`;
+        return `
+          <a class="si_ai_car" href="./car-detail.html?si_id=${si_c.si_id}">
+            <span class="si_ai_car_thumb">${si_thumb}</span>
+            <span class="si_ai_car_info">
+              <b>${si_escape(si_c.si_title)}</b>
+              <em>${si_c.si_price} 万 · ${si_c.si_mileage} 万公里 · ${si_escape(si_c.si_city)}</em>
+            </span>
+            <span class="si_ai_car_go">查看 →</span>
+          </a>`;
+      })
+      .join('');
+    return `<div class="si_ai_cars"><p class="si_ai_cars_tip">以下为站内真实车源，点击可查看详情</p>${si_items}</div>`;
+  }
+
+  function si_row(si_role, si_text, si_isErr, si_cars) {
     const si_wrap = document.createElement('div');
     si_wrap.className = 'si_ai_row' + (si_role === 'user' ? ' si_user' : '');
     si_wrap.innerHTML = `
       <div class="si_ai_avatar">${si_role === 'user' ? '我' : 'AI'}</div>
-      <div class="si_ai_bubble${si_isErr ? ' si_err' : ''}">${si_format(si_text)}</div>`;
+      <div class="si_ai_bubble${si_isErr ? ' si_err' : ''}">${si_format(si_text)}${si_carCards(si_cars)}</div>`;
     return si_wrap;
   }
 
   function si_renderAll() {
     si_box.innerHTML = '';
-    si_history.forEach((si_m) => si_box.appendChild(si_row(si_m.role, si_m.content)));
+    si_history.forEach((si_m) => si_box.appendChild(si_row(si_m.role, si_m.content, false, si_m.si_cars)));
     si_scroll();
   }
 
@@ -97,8 +120,8 @@
       if (si_typing) si_typing.remove();
 
       if (si_json.code === 0) {
-        si_history.push({ role: 'assistant', content: si_json.data.si_reply });
-        si_box.appendChild(si_row('assistant', si_json.data.si_reply));
+        si_history.push({ role: 'assistant', content: si_json.data.si_reply, si_cars: si_json.data.si_cars || [] });
+        si_box.appendChild(si_row('assistant', si_json.data.si_reply, false, si_json.data.si_cars));
         si_save();
       } else {
         si_box.appendChild(si_row('assistant', si_json.msg, true));
